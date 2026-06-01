@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI受付システム アーキテクチャ図｜AX Partners</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #07070e; --bg2: #0d0d1a;
+  --card: rgba(255,255,255,0.04); --border: rgba(255,255,255,0.08);
+  --purple: #7c3aed; --violet: #a78bfa; --blue: #60a5fa;
+  --green: #34d399; --yellow: #fbbf24; --red: #f87171; --pink: #f472b6;
+  --text: #f1f5f9; --text2: #94a3b8; --text3: #475569;
+}
+body { font-family: 'Noto Sans JP','Inter',sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 40px 20px; }
+
+h1 { text-align: center; font-size: 1.6rem; font-weight: 900; margin-bottom: 8px;
+  background: linear-gradient(135deg,#fff,var(--violet)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.subtitle { text-align:center; color:var(--text2); font-size:0.9rem; margin-bottom: 48px; }
+
+/* ========== フロー図 ========== */
+.section-title { font-size:0.75rem; letter-spacing:.1em; color:var(--violet); text-transform:uppercase; font-weight:700; margin-bottom:20px; text-align:center; }
+
+.flow { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:0; max-width:900px; margin:0 auto 60px; }
+.flow-box {
+  background:var(--card); border:1px solid var(--border); border-radius:16px;
+  padding:20px 24px; text-align:center; min-width:150px; position:relative;
+}
+.flow-box .icon { font-size:2rem; margin-bottom:8px; }
+.flow-box .label { font-size:0.9rem; font-weight:700; margin-bottom:4px; }
+.flow-box .desc { font-size:0.75rem; color:var(--text2); line-height:1.4; }
+.flow-box.customer { border-color:rgba(251,191,36,0.4); background:rgba(251,191,36,0.06); }
+.flow-box.elevenlabs { border-color:rgba(124,58,237,0.4); background:rgba(124,58,237,0.08); }
+.flow-box.claude { border-color:rgba(244,114,182,0.4); background:rgba(244,114,182,0.08); }
+.flow-box.twilio { border-color:rgba(52,211,153,0.4); background:rgba(52,211,153,0.06); }
+.flow-box.phone { border-color:rgba(96,165,250,0.4); background:rgba(96,165,250,0.06); }
+
+.arrow { color:var(--text3); font-size:1.4rem; padding:0 8px; flex-shrink:0; }
+.arrow-down { text-align:center; color:var(--text3); font-size:1.4rem; margin:8px 0; width:100%; }
+
+/* ========== 詳細ブロック ========== */
+.detail-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; max-width:900px; margin:0 auto 60px; }
+
+.detail-card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:28px; }
+.detail-card h3 { font-size:1rem; font-weight:800; margin-bottom:4px; display:flex; align-items:center; gap:10px; }
+.detail-card .role { font-size:0.75rem; color:var(--text3); margin-bottom:16px; padding-left:32px; }
+.detail-card ul { list-style:none; }
+.detail-card li { font-size:0.85rem; color:var(--text2); padding:8px 0; border-bottom:1px solid var(--border); display:flex; gap:8px; }
+.detail-card li:last-child { border:none; }
+.detail-card li::before { content:'✓'; color:var(--green); flex-shrink:0; }
+
+.tag { display:inline-block; padding:2px 10px; border-radius:100px; font-size:0.7rem; font-weight:600; }
+.tag-purple { background:rgba(124,58,237,0.2); color:var(--violet); }
+.tag-pink { background:rgba(244,114,182,0.2); color:var(--pink); }
+.tag-green { background:rgba(52,211,153,0.2); color:var(--green); }
+.tag-blue { background:rgba(96,165,250,0.2); color:var(--blue); }
+
+/* ========== LLM比較 ========== */
+.llm-section { max-width:900px; margin:0 auto 60px; }
+.llm-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+.llm-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; }
+.llm-card h4 { font-size:0.95rem; font-weight:700; margin-bottom:8px; }
+.llm-card p { font-size:0.8rem; color:var(--text2); margin-bottom:12px; line-height:1.5; }
+.llm-card.recommended { border-color:rgba(244,114,182,0.4); background:rgba(244,114,182,0.05); }
+.llm-card.current { border-color:rgba(124,58,237,0.4); background:rgba(124,58,237,0.05); }
+.recommend-badge { font-size:0.7rem; background:rgba(244,114,182,0.2); color:var(--pink); padding:2px 8px; border-radius:100px; }
+.current-badge { font-size:0.7rem; background:rgba(124,58,237,0.2); color:var(--violet); padding:2px 8px; border-radius:100px; }
+
+/* ========== 転送フロー ========== */
+.transfer-section { max-width:900px; margin:0 auto 60px; }
+.transfer-flow { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:32px; }
+.transfer-flow pre { font-family:'JetBrains Mono',monospace; font-size:0.82rem; color:var(--text2); line-height:1.8; white-space:pre-wrap; }
+.highlight-purple { color:var(--violet); font-weight:700; }
+.highlight-green { color:var(--green); font-weight:700; }
+.highlight-blue { color:var(--blue); font-weight:700; }
+.highlight-yellow { color:var(--yellow); font-weight:700; }
+
+/* ========== コスト ========== */
+.cost-section { max-width:900px; margin:0 auto 60px; }
+.cost-table { width:100%; border-collapse:collapse; }
+.cost-table th { font-size:0.75rem; color:var(--text3); text-transform:uppercase; letter-spacing:.08em; padding:10px 16px; border-bottom:1px solid var(--border); text-align:left; }
+.cost-table td { padding:14px 16px; border-bottom:1px solid var(--border); font-size:0.88rem; }
+.cost-table tr:last-child td { border:none; }
+.cost-table .price { color:var(--green); font-weight:700; font-family:'JetBrains Mono',monospace; }
+
+@media(max-width:600px){
+  .flow { flex-direction:column; }
+  .arrow { transform:rotate(90deg); }
+}
+</style>
+</head>
+<body>
+
+<h1>花嫁わた AI受付システム</h1>
+<p class="subtitle">アーキテクチャ全体図 — AX Partners 設計</p>
+
+<!-- ===== フロー ===== -->
+<p class="section-title">① 会話の流れ（全体）</p>
+<div class="flow">
+  <div class="flow-box customer">
+    <div class="icon">📞</div>
+    <div class="label">お客様</div>
+    <div class="desc">電話 or ブラウザで話しかける</div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="flow-box elevenlabs">
+    <div class="icon">🎙️</div>
+    <div class="label">ElevenLabs STT</div>
+    <div class="desc">音声→テキストに変換<br><span class="tag tag-purple">音声認識</span></div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="flow-box claude">
+    <div class="icon">🧠</div>
+    <div class="label">Claude（LLM）</div>
+    <div class="desc">会話を理解して返答を生成<br><span class="tag tag-pink">頭脳</span></div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="flow-box elevenlabs">
+    <div class="icon">🔊</div>
+    <div class="label">ElevenLabs TTS</div>
+    <div class="desc">テキスト→音声に変換<br>Yoko Honda の声<br><span class="tag tag-purple">音声合成</span></div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="flow-box customer">
+    <div class="icon">👂</div>
+    <div class="label">お客様が聞く</div>
+    <div class="desc">自然な日本語音声で返答</div>
+  </div>
+</div>
+
+<!-- ===== LLM説明 ===== -->
+<div class="llm-section">
+  <p class="section-title">② 「LLM（頭脳）」は何を選ぶか</p>
+  <div class="llm-grid">
+    <div class="llm-card current">
+      <h4>ElevenLabs デフォルト <span class="current-badge">現在の設定</span></h4>
+      <p>ElevenLabsが用意したGPT系のモデル。設定が簡単で動く。日本語の精度はまあまあ。</p>
+      <span class="tag tag-purple">設定ゼロ</span>
+    </div>
+    <div class="llm-card recommended">
+      <h4>Claude（Anthropic） <span class="recommend-badge">推奨</span></h4>
+      <p>日本語理解が高精度。細かいニュアンスや複雑な問い合わせに強い。ElevenLabsの「LLM」設定で選択できる。</p>
+      <span class="tag tag-pink">高精度</span>
+    </div>
+    <div class="llm-card">
+      <h4>GPT-4o（OpenAI）</h4>
+      <p>汎用的に高性能。Claudeと比較して特に優劣はないが、コストがやや高い場合がある。</p>
+      <span class="tag tag-blue">汎用</span>
+    </div>
+    <div class="llm-card">
+      <h4>カスタムLLM</h4>
+      <p>自社のAPIエンドポイントを指定できる。完全に独自の知識ベースやロジックを組み込む場合に使う。上級者向け。</p>
+      <span class="tag tag-green">上級</span>
+    </div>
+  </div>
+  <p style="margin-top:16px;font-size:0.82rem;color:var(--text3);text-align:center;">
+    ※「CLAUDE.md」とは別物。LLMの選択はElevenLabsの「どのAIモデルで考えるか」の設定。
+  </p>
+</div>
+
+<!-- ===== 転送フロー ===== -->
+<div class="transfer-section">
+  <p class="section-title">③ 転送機能の仕組み（Twilio連携後）</p>
+  <div class="transfer-flow">
+<pre>
+<span class="highlight-yellow">お客様</span>「担当者に相談したい」「急ぎで折り返してほしい」
+    ↓
+<span class="highlight-purple">AI（Claude）</span> が「転送が必要」と判断
+    ↓
+<span class="highlight-purple">ElevenLabs</span> が「転送ツール」を呼び出す（Function Calling）
+    ↓
+<span class="highlight-green">Twilio</span> が指定番号にダイヤル
+    ├── 平日 9:00〜18:00 → <span class="highlight-blue">社内電話（内線）</span>
+    ├── それ以外        → <span class="highlight-blue">吉村社長の携帯</span>
+    └── 誰も出ない場合  → <span class="highlight-yellow">「折り返します」メッセージ録音</span>
+</pre>
+  </div>
+</div>
+
+<!-- ===== コスト ===== -->
+<div class="cost-section">
+  <p class="section-title">④ 概算コスト（月）</p>
+  <table class="cost-table">
+    <thead>
+      <tr><th>サービス</th><th>用途</th><th>概算</th><th>備考</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>ElevenLabs</td><td>音声認識・合成・会話AI</td><td class="price">~¥3,000〜15,000</td><td>使った分数に比例</td></tr>
+      <tr><td>Claude API</td><td>会話の頭脳（LLM）</td><td class="price">~¥1,000〜5,000</td><td>会話量による</td></tr>
+      <tr><td>Twilio</td><td>電話番号・転送機能</td><td class="price">~¥500〜2,000</td><td>電話番号代＋通話分</td></tr>
+      <tr><td><strong>合計（目安）</strong></td><td></td><td class="price"><strong>~¥5,000〜22,000</strong></td><td>月の通話量次第</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:12px;font-size:0.78rem;color:var(--text3);">
+    ※ 5人×3時間/月（900分）の場合の試算。実際の料金はElevenLabsのプランと使用量で変わります。
+  </p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,3224 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AX Partners — AI × 経営変革</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #07070e;
+  --bg2: #0d0d1a;
+  --card: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.07);
+  --purple: #7c3aed;
+  --indigo: #4f46e5;
+  --violet: #a78bfa;
+  --blue: #818cf8;
+  --green: #34d399;
+  --yellow: #fbbf24;
+  --red: #f87171;
+  --text: #f1f5f9;
+  --text2: #94a3b8;
+  --text3: #475569;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans JP','Inter',sans-serif;
+  background: var(--bg); color: var(--text);
+  overflow-x: hidden; line-height: 1.7;
+}
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 2px; }
+
+/* ── BG ── */
+.bg-noise {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 70% at 15% -10%, rgba(124,58,237,.18) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 60% at 85% 110%, rgba(79,70,229,.13) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(167,139,250,.05) 0%, transparent 65%);
+}
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 68px; padding: 0 48px;
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(7,7,14,.82);
+  backdrop-filter: blur(28px) saturate(200%);
+  border-bottom: 1px solid rgba(124,58,237,.18);
+  box-shadow: 0 1px 0 rgba(124,58,237,.12), 0 8px 32px rgba(0,0,0,.45);
+}
+nav::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(124,58,237,.5) 30%, rgba(167,139,250,.6) 50%, rgba(124,58,237,.5) 70%, transparent 100%);
+}
+.nav-logo {
+  font-size: 24px; font-weight: 900; letter-spacing: -1px;
+  background: linear-gradient(130deg, #fff 0%, var(--violet) 55%, var(--blue) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  flex-shrink: 0; filter: drop-shadow(0 0 12px rgba(124,58,237,.4));
+}
+.nav-links { display: flex; gap: 32px; margin-left: 44px; }
+.nav-links a {
+  font-size: 15px; color: rgba(255,255,255,.7); text-decoration: none;
+  transition: color .2s; position: relative; padding-bottom: 4px; font-weight: 500;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1.5px;
+  background: var(--violet); transition: width .25s;
+}
+.nav-links a:hover { color: #fff; }
+.nav-links a:hover::after { width: 100%; }
+.nav-r { margin-left: auto; }
+.btn-grad {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, var(--purple), var(--indigo));
+  border: none; border-radius: 10px; color: #fff;
+  font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer;
+  transition: transform .15s, box-shadow .15s; text-decoration: none; display: inline-block;
+  box-shadow: 0 4px 16px rgba(124,58,237,.4), inset 0 1px 0 rgba(255,255,255,.12);
+  letter-spacing: .2px;
+}
+.btn-grad:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(124,58,237,.55); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; padding: 80px 48px 0;
+  display: flex; align-items: center; gap: 64px;
+  max-width: 1320px; margin: 0 auto;
+  position: relative; z-index: 1;
+}
+.hero-l { flex: 1; padding-bottom: 60px; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 14px;
+  background: rgba(124,58,237,.1); border: 1px solid rgba(124,58,237,.28);
+  border-radius: 99px; font-size: 15px; font-weight: 700; color: var(--violet);
+  margin-bottom: 28px;
+}
+.badge-dot { width: 6px; height: 6px; background: var(--violet); border-radius: 50%; animation: pdot 2s infinite; }
+@keyframes pdot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.4)} }
+
+.hero-h1 {
+  font-size: clamp(72px, 9vw, 120px);
+  font-weight: 900; letter-spacing: -3px; line-height: 1.08;
+  margin-bottom: 28px;
+}
+.grad-text {
+  background: linear-gradient(130deg, #fff 0%, var(--violet) 45%, var(--blue) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 22px; color: var(--text2); max-width: 600px;
+  line-height: 2.0; margin-bottom: 44px;
+}
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-outline {
+  padding: 12px 24px;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 9px; color: var(--text);
+  font-size: 17px; font-weight: 600; font-family: inherit; cursor: pointer;
+  transition: background .2s, border-color .2s; text-decoration: none; display: inline-block;
+}
+.btn-outline:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.22); }
+
+/* ── DEMO TRIO ── */
+.demo-trio-sec {
+  position: relative; z-index: 1;
+  padding: 100px 48px 80px; max-width: 1320px; margin: 0 auto;
+}
+.demo-trio-hd { text-align: center; margin-bottom: 40px; }
+.demo-trio-hd h2 { font-size: clamp(32px,4vw,52px); font-weight:900; letter-spacing:-1px; margin-bottom:12px; }
+.demo-trio-hd p { font-size:19px; color:var(--text2); }
+.trio-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+
+.trio-card {
+  background: #10131e;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 18px; overflow: hidden;
+  display: flex; flex-direction: column;
+  min-height: 430px;
+  transition: border-color .3s, box-shadow .3s;
+}
+.trio-card:hover { border-color: rgba(124,58,237,.35); box-shadow: 0 24px 60px rgba(124,58,237,.15); }
+
+.trio-card-header {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  display: flex; align-items: center; gap: 10px;
+}
+.trio-card-icon { font-size: 26px; }
+.trio-card-title { font-size: 18px; font-weight: 800; }
+.trio-card-sub { font-size: 13px; color: var(--text3); margin-top: 2px; }
+
+/* Input area */
+.trio-input { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.mini-email {
+  background: #1a1d2b; border: 1px solid rgba(255,255,255,.06);
+  border-radius: 8px; padding: 10px 12px; flex: 1;
+  font-size: 11px; color: var(--text2); line-height: 1.9;
+}
+.mini-email-from { font-size: 10px; color: var(--text3); margin-bottom: 6px; }
+.mini-email-from span { color: var(--violet); }
+.mini-rec {
+  background: #1a1d2b; border: 1px solid rgba(255,255,255,.06);
+  border-radius: 8px; padding: 12px 14px; flex: 1;
+  display: flex; align-items: center; gap: 12px;
+}
+.mini-form {
+  background: #1a1d2b; border: 1px solid rgba(255,255,255,.06);
+  border-radius: 8px; padding: 12px 14px; flex: 1;
+}
+.mini-form-row { display: flex; gap: 8px; align-items: center; font-size: 11px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.04); }
+.mini-form-row:last-child { border-bottom: none; }
+.mini-form-lbl { color: var(--text3); width: 68px; flex-shrink: 0; }
+.mini-form-val { color: var(--text2); font-weight: 600; }
+.trio-btn-wrap { padding: 0 16px 14px; }
+.trio-btn {
+  width: 100%; padding: 12px;
+  background: linear-gradient(135deg, var(--purple), var(--indigo));
+  border: none; border-radius: 9px; color: #fff;
+  font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer;
+  transition: transform .15s, box-shadow .15s, filter .15s;
+  box-shadow: 0 4px 18px rgba(124,58,237,.35);
+}
+.trio-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(124,58,237,.5); }
+.trio-btn.pressed { transform: scale(.96); filter: brightness(1.25); box-shadow: 0 0 40px rgba(124,58,237,.8); }
+
+/* Output area */
+.trio-output {
+  display: none; flex-direction: column; flex: 1;
+}
+.trio-output.show { display: flex; }
+
+/* Gmail-style email input */
+.gmail-wrap {
+  background: #fff; border-radius: 7px; overflow: hidden; flex: 1;
+}
+.gmail-topbar {
+  background: #f1f3f4; padding: 6px 10px;
+  display: flex; align-items: center; gap: 7px;
+  border-bottom: 1px solid #e0e0e0;
+}
+.gmail-g { background: #ea4335; color: #fff; border-radius: 50%; width: 17px; height: 17px; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 900; flex-shrink: 0; }
+.gmail-topbar-label { font-size: 11px; font-weight: 700; color: #444746; }
+.gmail-topbar-badge { margin-left: auto; background: #1a73e8; color: #fff; font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 10px; }
+.gmail-row {
+  padding: 10px 12px; background: #fff;
+  display: flex; gap: 9px; align-items: flex-start;
+  border-left: 4px solid #1a73e8;
+}
+.gmail-avatar {
+  background: #1a73e8; color: #fff; border-radius: 50%;
+  width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; flex-shrink: 0;
+}
+.gmail-row-body { flex: 1; min-width: 0; }
+.gmail-row-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+.gmail-row-sender { font-size: 12px; font-weight: 800; color: #202124; }
+.gmail-row-time { font-size: 10px; color: #444746; font-weight: 400; flex-shrink: 0; }
+.gmail-row-subject { font-size: 11.5px; font-weight: 700; color: #202124; margin-bottom: 3px; overflow: hidden; text-overflow: ellipsis; }
+.gmail-row-preview { font-size: 10.5px; color: #5f6368; line-height: 1.7; }
+/* AI議事録 loading state */
+.trio-loading {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 24px 16px; flex: 1;
+}
+.trio-loading-bar {
+  width: 80%; height: 4px; background: rgba(124,58,237,.15); border-radius: 4px; overflow: hidden;
+}
+.trio-loading-bar-inner {
+  height: 100%; background: linear-gradient(90deg, var(--purple), var(--violet));
+  border-radius: 4px;
+  animation: loadbar 2.8s ease-in-out forwards;
+}
+@keyframes loadbar { from { width: 0%; } to { width: 95%; } }
+.trio-loading-lbl { font-size: 11px; font-weight: 700; color: var(--violet); }
+.trio-loading-sub { font-size: 10px; color: var(--text3); }
+
+/* PDF 見積書 */
+.pdf-doc { background: #fff; flex: 1; overflow: hidden; }
+.pdf-doc-header {
+  background: #1e3a5f; padding: 12px 16px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.pdf-doc-title { font-size: 17px; font-weight: 900; color: #fff; }
+.pdf-doc-no { font-size: 10px; color: rgba(255,255,255,.7); }
+.pdf-doc-meta { padding: 10px 16px; border-bottom: 1px solid #e5e7eb; }
+.pdf-doc-meta-to { font-size: 12px; font-weight: 700; color: #1e3a5f; }
+.pdf-doc-meta-sub { font-size: 10px; color: #64748b; margin-top: 2px; }
+.pdf-table { width: 100%; border-collapse: collapse; }
+.pdf-table th {
+  background: #f8fafc; padding: 7px 12px; text-align: left;
+  font-size: 10px; color: #64748b; font-weight: 700;
+  border-bottom: 2px solid #e2e8f0;
+}
+.pdf-table td { padding: 8px 12px; border-bottom: 1px solid #f1f5f9; font-size: 11px; color: #374151; }
+.pdf-table tr:last-child td { border-bottom: none; }
+.pdf-table td:last-child { text-align: right; font-weight: 600; }
+.pdf-total-bar {
+  background: #1e3a5f; padding: 10px 14px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.pdf-total-lbl { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.8); }
+.pdf-total-val { font-size: 19px; font-weight: 900; color: #fff; }
+.pdf-footer-bar { padding: 8px 14px; background: #f8fafc; }
+.pdf-ai-stamp { font-size: 10px; color: #22c55e; font-weight: 700; }
+
+/* 議事録 output */
+.min-output { flex: 1; padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.min-section-lbl { font-size: 10px; font-weight: 700; color: var(--violet); letter-spacing: 1px; text-transform: uppercase; }
+.min-next-box {
+  background: rgba(99,102,241,.08); border: 1px solid rgba(99,102,241,.18);
+  border-radius: 8px; padding: 10px 12px;
+}
+.min-action-row { display: flex; gap: 8px; align-items: flex-start; font-size: 11px; color: #cbd5e1; padding: 3px 0; }
+.min-action-n { color: var(--violet); font-weight: 700; flex-shrink: 0; }
+.min-action-t { flex: 1; }
+.min-action-dl { font-size: 10px; color: var(--yellow); white-space: nowrap; flex-shrink: 0; }
+.min-todo-row {
+  border-radius: 7px; padding: 9px 12px;
+  border-left: 3px solid; background: #1a1d2b;
+}
+.min-todo-top { display: flex; justify-content: space-between; font-size: 10px; margin-bottom: 4px; }
+.min-todo-task { font-size: 11.5px; color: var(--text); font-weight: 600; }
+.min-todo-detail { font-size: 10.5px; color: var(--text3); margin-top: 2px; }
+
+/* BackOffice output */
+.bk-output { flex: 1; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.bk-doc-row {
+  background: #1a1d2b; border: 1px solid rgba(255,255,255,.06);
+  border-radius: 8px; padding: 10px 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.bk-doc-icon { font-size: 18px; }
+.bk-doc-name { flex: 1; font-size: 12px; font-weight: 600; color: var(--text2); }
+.bk-doc-ok { font-size: 11px; font-weight: 700; color: var(--green); }
+.bk-doc-ms { font-size: 10px; color: var(--text3); }
+.bk-send {
+  background: rgba(34,197,94,.07); border: 1px solid rgba(34,197,94,.2);
+  border-radius: 8px; padding: 11px 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.bk-send-text { font-size: 12px; font-weight: 700; color: var(--green); }
+.bk-send-sub { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+/* Reveal items for trio */
+.tri { opacity:0; transform:translateY(6px); transition: opacity .16s ease, transform .16s ease; }
+.tri.show { opacity:1; transform:translateY(0); }
+
+/* Demo Player */
+.hero-r { flex: 0 0 560px; position: relative; padding-bottom: 60px; }
+.hero-img-wrap {
+  position: relative; border-radius: 20px; overflow: hidden; height: 460px;
+  box-shadow: 0 40px 120px rgba(0,0,0,.7), 0 0 60px rgba(124,58,237,.25);
+}
+.hero-img { width: 100%; height: 100%; object-fit: cover; object-position: right center; display: block; }
+.hero-img-fade {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 55%;
+  background: linear-gradient(90deg, var(--bg) 0%, rgba(7,7,14,.2) 75%, transparent 100%);
+}
+
+/* ── Hero center layout ── */
+.hero-center {
+  flex-direction: column; align-items: center; justify-content: flex-start;
+  min-height: auto; max-width: 100%; gap: 0; padding: 0 0 0;
+}
+.hero-full-img-wrap {
+  width: 100%; height: 80vh; min-height: 560px;
+  overflow: hidden; position: relative;
+  border-radius: 0;
+}
+.hero-full-img-wrap img {
+  width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: center 30%;
+}
+.hero-shimmer {
+  position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background: linear-gradient(108deg,
+    transparent 0%, transparent 38%,
+    rgba(255,255,255,0.08) 48%, rgba(255,255,255,0.14) 50%,
+    rgba(255,255,255,0.08) 52%, transparent 62%, transparent 100%);
+  animation: hero-sweep 8s ease-in-out infinite;
+}
+@keyframes hero-sweep {
+  0%   { transform: translateX(-130%) skewX(-12deg); opacity: 0; }
+  12%  { opacity: 1; }
+  42%  { opacity: 1; }
+  58%  { transform: translateX(140%) skewX(-12deg); opacity: 0; }
+  100% { transform: translateX(140%) skewX(-12deg); opacity: 0; }
+}
+
+/* ── Hero text panel (絶対配置オーバーレイ) ── */
+.hero-panel {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 58%;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 90px 6% 60px 7%;
+  background: linear-gradient(90deg, #fff 0%, #fff 88%, rgba(255,255,255,0) 100%);
+  z-index: 10;
+}
+.hero-panel-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 24px;
+  background: rgba(37,99,235,.1); border: 1px solid rgba(37,99,235,.28);
+  border-radius: 99px; font-size: 22px; font-weight: 700; color: #1d4ed8;
+  margin-bottom: 28px; width: fit-content;
+}
+.hero-panel-dot {
+  width: 7px; height: 7px; background: #1d4ed8; border-radius: 50%;
+  animation: pdot 2s infinite;
+}
+.hero-panel-h1 {
+  font-size: clamp(40px, 5.2vw, 64px); font-weight: 900;
+  line-height: 1.2; letter-spacing: -2px; color: #0f172a;
+  margin-bottom: 18px;
+}
+.hero-panel-h1 .h1-accent { color: #1d4ed8; }
+.hero-panel-sub {
+  font-size: 28px; color: #334155; line-height: 1.9; margin-bottom: 30px;
+  max-width: 600px; font-weight: 500;
+}
+.hero-panel-btns { display: flex; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+.hero-btn-primary {
+  padding: 20px 44px;
+  background: #1d4ed8; border: none; border-radius: 10px;
+  color: #fff; font-size: 24px; font-weight: 800; font-family: inherit;
+  cursor: pointer; text-decoration: none; display: inline-block;
+  box-shadow: 0 4px 18px rgba(29,78,216,.4);
+  transition: background .2s, box-shadow .2s, transform .15s;
+}
+.hero-btn-primary:hover { background: #1e40af; box-shadow: 0 8px 28px rgba(29,78,216,.55); transform: translateY(-2px); }
+.hero-btn-secondary {
+  padding: 20px 44px;
+  background: transparent; border: 2px solid #cbd5e1; border-radius: 10px;
+  color: #1e293b; font-size: 24px; font-weight: 700; font-family: inherit;
+  cursor: pointer; text-decoration: none; display: inline-block;
+  transition: border-color .2s, color .2s, background .2s, transform .15s;
+}
+.hero-btn-secondary:hover { border-color: #475569; background: rgba(0,0,0,.04); color: #0f172a; transform: translateY(-2px); }
+.hero-panel-features {
+  display: flex; gap: 22px; flex-wrap: wrap;
+  font-size: 22px; color: #475569; font-weight: 700;
+}
+.hero-panel-features span::before { content: '✓ '; color: #2563eb; font-weight: 800; }
+
+.hero-glow-orb {
+  width: 55%; height: 90px; margin-top: -30px;
+  background: radial-gradient(ellipse, rgba(124,58,237,.55), transparent 70%);
+  filter: blur(40px); pointer-events: none;
+  animation: hero-glow-pulse 5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes hero-glow-pulse {
+  0%, 100% { opacity: 0.5; transform: scaleX(1); }
+  50%       { opacity: 1.0; transform: scaleX(1.3); }
+}
+.demo-player {
+  border-radius: 16px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 40px 120px rgba(0,0,0,.7), 0 0 80px rgba(124,58,237,.2), inset 0 1px 0 rgba(255,255,255,.08);
+  background: #0f1117;
+}
+.player-chrome {
+  background: #1a1d27; padding: 11px 16px;
+  display: flex; align-items: center; gap: 7px;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+.d-r{background:#ff5f57} .d-y{background:#ffbd2e} .d-g{background:#28c840}
+.player-steps {
+  display: flex; gap: 4px; margin-left: 14px; flex: 1;
+}
+.pstep {
+  padding: 4px 12px; border-radius: 6px;
+  font-size: 11px; font-weight: 700; color: var(--text3);
+  cursor: pointer; transition: background .2s, color .2s;
+  white-space: nowrap;
+}
+.pstep.active { background: rgba(124,58,237,.2); color: var(--violet); }
+
+.player-body { position: relative; min-height: 380px; overflow: hidden; }
+.demo-screen {
+  position: absolute; inset: 0;
+  opacity: 0; transform: translateY(10px);
+  transition: opacity .55s ease, transform .55s ease;
+  padding: 22px;
+  pointer-events: none;
+}
+.demo-screen.active {
+  opacity: 1; transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ── 共通 reveal-item ── */
+.ri {
+  opacity: 0; transform: translateY(5px);
+  transition: opacity .18s ease, transform .18s ease;
+}
+.ri.show { opacity: 1; transform: translateY(0); }
+
+/* ── AI ボタン ── */
+.btn-ai {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 22px;
+  background: linear-gradient(135deg, var(--purple), var(--indigo));
+  border: none; border-radius: 9px; color: #fff;
+  font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+  box-shadow: 0 4px 20px rgba(124,58,237,.35);
+}
+.btn-ai:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(124,58,237,.5); }
+.btn-ai.pressed { transform: scale(.95); box-shadow: 0 0 40px rgba(124,58,237,.8); filter: brightness(1.2); }
+
+/* ── フェーズ共通 ── */
+.phase { display: none; height: 100%; }
+.phase.active { display: flex; flex-direction: column; }
+
+/* ── Screen 0 — SynFlow ── */
+.email-box {
+  background: #1a1d27; border: 1px solid rgba(255,255,255,.07);
+  border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; flex: 1;
+}
+.email-from { font-size: 11px; color: var(--text3); margin-bottom: 8px; }
+.email-from span { color: var(--text2); font-weight: 600; }
+.email-body { font-size: 12px; color: #94a3b8; line-height: 2.0; }
+.result-row {
+  background: #0f1117; border: 1px solid rgba(255,255,255,.06);
+  border-radius: 8px; padding: 10px 14px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12.5px;
+}
+.result-name { color: var(--text2); }
+.result-amount { font-weight: 700; color: var(--text); }
+.result-divider {
+  border: none; border-top: 1px solid rgba(255,255,255,.07);
+  margin: 8px 0;
+}
+.result-total {
+  background: rgba(124,58,237,.1); border: 1px solid rgba(124,58,237,.2);
+  border-radius: 8px; padding: 12px 16px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.result-total-lbl { font-size: 12px; font-weight: 700; color: var(--violet); }
+.result-total-val { font-size: 22px; font-weight: 900; color: #fff; }
+
+/* ── Screen 1 — AI議事録 ── */
+.rec-box {
+  background: #1a1d27; border: 1px solid rgba(255,255,255,.07);
+  border-radius: 10px; padding: 16px; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 14px;
+}
+.rec-icon { font-size: 32px; }
+.rec-info { font-size: 12px; color: var(--text2); line-height: 1.9; }
+.rec-info strong { color: var(--text); font-size: 14px; }
+.analyze-row {
+  background: #0f1117; border: 1px solid rgba(255,255,255,.05);
+  border-radius: 8px; padding: 10px 14px;
+  display: flex; align-items: center; gap: 12px;
+  font-size: 12px;
+}
+.analyze-label { color: var(--text2); flex: 1; }
+.analyze-val { font-weight: 700; color: var(--green); }
+.analyze-check { color: var(--green); font-size: 14px; }
+.todo-card {
+  border-radius: 8px; padding: 10px 14px;
+  border-left: 3px solid;
+}
+
+/* ── Screen 2 — BackOffice ── */
+.form-preview {
+  background: #1a1d27; border: 1px solid rgba(255,255,255,.07);
+  border-radius: 10px; padding: 14px 16px; margin-bottom: 14px;
+}
+.form-row-p { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 12px; }
+.form-lbl { color: var(--text3); width: 80px; flex-shrink: 0; font-size: 11px; }
+.form-val { color: var(--text); font-weight: 600; }
+.doc-gen-row {
+  display: flex; align-items: center; gap: 12px;
+  background: #0f1117; border: 1px solid rgba(255,255,255,.05);
+  border-radius: 8px; padding: 10px 14px; font-size: 12.5px;
+}
+.doc-gen-icon { font-size: 18px; }
+.doc-gen-name { flex: 1; color: var(--text2); }
+.doc-gen-check { font-weight: 700; color: var(--green); font-size: 13px; }
+.doc-gen-time { font-size: 10px; color: var(--text3); }
+.send-complete {
+  background: rgba(34,197,94,.08); border: 1px solid rgba(34,197,94,.2);
+  border-radius: 8px; padding: 12px 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.send-complete-text { font-size: 12.5px; color: var(--green); font-weight: 700; }
+.send-complete-sub { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+/* Progress bar */
+.player-progress {
+  height: 2px; background: rgba(255,255,255,.06);
+  position: relative; overflow: hidden;
+}
+.player-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--violet));
+  width: 0%; transition: width linear;
+}
+
+.player-glow {
+  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+  width: 70%; height: 60px;
+  background: radial-gradient(ellipse, rgba(124,58,237,.45), transparent 70%);
+  filter: blur(24px); pointer-events: none; z-index: -1;
+}
+
+/* ── TRUST STRIP ── */
+.trust-strip {
+  position: relative; z-index: 1;
+  border-top: 1px solid rgba(255,255,255,.05);
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  background: rgba(255,255,255,.018);
+  padding: 0 48px;
+}
+.trust-inner {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4,1fr);
+  divide-x: 1px solid rgba(255,255,255,.06);
+}
+.trust-stat { padding: 36px 24px; text-align: center; border-right: 1px solid rgba(255,255,255,.05); }
+.trust-stat:last-child { border-right: none; }
+.trust-num {
+  font-size: 58px; font-weight: 900; letter-spacing: -2px;
+  background: linear-gradient(130deg, var(--violet), var(--blue));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1.1; margin-bottom: 6px;
+}
+.trust-label { font-size: 16px; color: var(--text2); }
+
+/* ── SECTIONS ── */
+.sec {
+  position: relative; z-index: 1;
+  padding: 110px 48px; max-width: 1320px; margin: 0 auto;
+}
+.sec-badge { font-size: 14px; font-weight: 700; color: var(--violet); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 14px; text-align: center; }
+.sec-h2 { font-size: clamp(38px, 4.5vw, 62px); font-weight: 900; letter-spacing: -1.5px; line-height: 1.15; margin-bottom: 18px; text-align: center; }
+.sec-sub { font-size: 20px; color: var(--text2); max-width: 640px; line-height: 2.0; margin-bottom: 60px; text-align: center; margin-left: auto; margin-right: auto; }
+
+/* ── PROBLEM ── */
+.prob-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+.prob-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 30px;
+  transition: border-color .3s, transform .3s, box-shadow .3s;
+}
+.prob-card:hover { border-color: rgba(124,58,237,.35); transform: translateY(-5px); box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+.prob-icon { font-size: 34px; margin-bottom: 16px; }
+.prob-title { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+.prob-desc { font-size: 16px; color: var(--text2); line-height: 1.9; }
+
+/* ── PILLARS ── */
+.pillar-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.pillar-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 18px; padding: 34px;
+  position: relative; overflow: hidden;
+  transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+.pillar-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, var(--purple), var(--indigo), var(--blue));
+  opacity:0; transition: opacity .3s;
+}
+.pillar-card:hover { transform: translateY(-7px); border-color: rgba(124,58,237,.3); box-shadow: 0 28px 70px rgba(124,58,237,.15); }
+.pillar-card:hover::before { opacity: 1; }
+.pillar-num { font-size: 11px; font-weight: 700; color: var(--text3); letter-spacing: 2px; margin-bottom: 20px; }
+.pillar-icon {
+  width: 54px; height: 54px; border-radius: 14px;
+  background: rgba(124,58,237,.1); border: 1px solid rgba(124,58,237,.18);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; margin-bottom: 20px;
+}
+.pillar-title { font-size: 26px; font-weight: 800; margin-bottom: 12px; line-height: 1.3; }
+.pillar-desc { font-size: 16px; color: var(--text2); line-height: 1.95; margin-bottom: 22px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.tag {
+  padding: 4px 11px;
+  background: rgba(124,58,237,.09); border: 1px solid rgba(124,58,237,.2);
+  border-radius: 99px; font-size: 11px; color: var(--violet);
+}
+
+/* ── DEMOS ── */
+.demo-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 22px; }
+.demo-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 18px; overflow: hidden;
+  transition: transform .3s, border-color .3s, box-shadow .3s;
+  text-decoration: none; color: inherit; display: block;
+}
+.demo-card:hover { transform: translateY(-5px); border-color: rgba(124,58,237,.4); box-shadow: 0 24px 70px rgba(124,58,237,.18); }
+.demo-preview {
+  width: 100%; height: 230px;
+  background: #0d1117; overflow: hidden; position: relative;
+}
+.demo-preview iframe {
+  width: 1280px; height: 800px;
+  transform: scale(0.36); transform-origin: top left;
+  border: none; pointer-events: none;
+  filter: brightness(0.95);
+}
+.demo-prev-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(7,7,14,.85) 100%);
+}
+.demo-mock {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: 20px;
+}
+.demo-info { padding: 22px 24px 24px; }
+.demo-cat { font-size: 13px; font-weight: 700; color: var(--violet); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 9px; }
+.demo-title { font-size: 30px; font-weight: 800; margin-bottom: 12px; }
+.demo-desc { font-size: 18px; color: var(--text2); line-height: 1.9; margin-bottom: 18px; }
+.demo-cta { font-size: 16px; font-weight: 800; color: var(--violet); display: flex; align-items: center; gap: 8px; padding: 10px 18px; background: rgba(124,58,237,.1); border: 1px solid rgba(124,58,237,.25); border-radius: 9px; transition: background .2s, border-color .2s; }
+.demo-card:hover .demo-cta { background: rgba(124,58,237,.2); border-color: rgba(124,58,237,.45); }
+.demo-cta-arrow { transition: transform .2s; }
+.demo-card:hover .demo-cta-arrow { transform: translateX(5px); }
+
+/* ── FAQ / AI DOUBTS ── */
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 920px; margin: 0 auto; }
+.faq-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 18px; padding: 30px 34px; text-align: left;
+  transition: border-color .3s, transform .3s;
+}
+.faq-card:hover { border-color: rgba(124,58,237,.3); transform: translateY(-3px); }
+.faq-q {
+  font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 14px;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.faq-q-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.faq-a { font-size: 15px; color: var(--text2); line-height: 1.95; padding-left: 28px; }
+@media(max-width:640px) { .faq-grid { grid-template-columns: 1fr; } }
+
+/* ── ABOUT ── */
+.about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 860px; margin: 0 auto; }
+.about-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 18px; padding: 34px;
+  display: flex; gap: 20px; align-items: flex-start;
+  transition: border-color .3s, transform .3s;
+}
+.about-card:hover { border-color: rgba(124,58,237,.3); transform: translateY(-4px); }
+.avatar {
+  width: 58px; height: 58px; border-radius: 16px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--purple), var(--indigo));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 900; color: #fff;
+}
+.about-name { font-size: 17px; font-weight: 800; margin-bottom: 3px; }
+.about-role { font-size: 11px; font-weight: 700; color: var(--violet); margin-bottom: 12px; letter-spacing: .5px; }
+.about-desc { font-size: 12.5px; color: var(--text2); line-height: 1.95; }
+
+/* ── CTA SECTION ── */
+.cta-wrap {
+  position: relative; z-index: 1;
+  margin: 0 48px 100px;
+  background: linear-gradient(135deg, rgba(124,58,237,.12) 0%, rgba(79,70,229,.08) 100%);
+  border: 1px solid rgba(124,58,237,.22);
+  border-radius: 26px; padding: 90px 64px;
+  text-align: center; overflow: hidden;
+}
+.cta-wrap::before {
+  content:''; position:absolute; top:-80px; right:-80px; width:320px; height:320px;
+  background: radial-gradient(circle, rgba(124,58,237,.35), transparent 70%);
+  pointer-events:none;
+}
+.cta-wrap::after {
+  content:''; position:absolute; bottom:-80px; left:-80px; width:280px; height:280px;
+  background: radial-gradient(circle, rgba(79,70,229,.25), transparent 70%);
+  pointer-events:none;
+}
+.cta-h2 { font-size: clamp(28px, 3vw, 44px); font-weight: 900; margin-bottom: 14px; position:relative;z-index:1; }
+.cta-sub { font-size: 16px; color: var(--text2); margin-bottom: 38px; line-height: 2.0; position:relative;z-index:1; }
+.cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position:relative;z-index:1; }
+
+/* ── FOOTER ── */
+footer {
+  position: relative; z-index: 1;
+  border-top: 1px solid rgba(255,255,255,.05);
+  padding: 36px 48px; display: flex; align-items: center;
+  justify-content: space-between; font-size: 13px; color: var(--text3);
+}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .75s ease, transform .75s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+.d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s} .d4{transition-delay:.4s}
+
+/* ── Enhanced PDF doc ── */
+.pdf-doc { background: #fff; flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+.pdf-hd-bar { background: #1e3a5f; padding: 10px 14px; }
+.pdf-hd-company { font-size: 9px; color: rgba(255,255,255,.6); margin-bottom: 1px; }
+.pdf-hd-title { font-size: 15px; font-weight: 900; color: #fff; letter-spacing: 4px; text-align: center; }
+.pdf-hd-meta { display: flex; justify-content: space-between; font-size: 9px; color: rgba(255,255,255,.65); margin-top: 3px; }
+.pdf-client-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 8px 14px; border-bottom: 2px solid #e2e8f0; }
+.pdf-client-name { font-size: 13px; font-weight: 900; color: #1e3a5f; }
+.pdf-client-sub { font-size: 10px; color: #64748b; margin-top: 2px; }
+.pdf-validity { text-align: right; }
+.pdf-val-lbl { font-size: 9px; color: #94a3b8; }
+.pdf-val-date { font-size: 10px; font-weight: 600; color: #374151; }
+.pdf-calc { padding: 5px 14px; border-top: 1px solid #e2e8f0; }
+.pdf-calc-row { display: flex; justify-content: space-between; font-size: 10px; color: #64748b; padding: 2px 0; }
+.pdf-calc-total { display: flex; justify-content: space-between; font-size: 13px; font-weight: 900; color: #1e3a5f; padding: 4px 0; border-top: 1px solid #1e3a5f; margin-top: 3px; }
+.pdf-ai-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 14px; background: #f8fafc; border-top: 1px solid #e5e7eb; margin-top: auto; }
+.pdf-ai-badge { font-size: 9px; font-weight: 700; color: #22c55e; }
+.pdf-ai-time-txt { font-size: 9px; font-family: 'JetBrains Mono',monospace; color: #64748b; }
+.min-timer-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.min-timer { font-size: 10px; color: var(--text3); font-family: 'JetBrains Mono',monospace; }
+.bk-timer-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.bk-timer { font-size: 10px; color: var(--text3); font-family: 'JetBrains Mono',monospace; }
+
+
+/* ── CLIENTS MARQUEE ── */
+.clients-sec {
+  position: relative; z-index: 1;
+  padding: 72px 0;
+  border-top: 1px solid rgba(255,255,255,.05);
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  overflow: hidden;
+}
+.clients-label {
+  text-align: center; font-size: 13px; font-weight: 700;
+  color: var(--text2); letter-spacing: 3px; text-transform: uppercase;
+  margin-bottom: 48px;
+}
+.clients-label strong { color: var(--violet); font-size: 22px; display: block; letter-spacing: -1px; margin-bottom: 6px; font-weight: 900; text-transform: none; }
+.marquee-wrapper {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+.marquee-track {
+  display: flex; align-items: center;
+  width: max-content;
+  animation: mq-scroll 32s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes mq-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.cl-logo {
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 52px;
+  border-right: 1px solid rgba(255,255,255,.06);
+  flex-shrink: 0;
+}
+.cl-mark {
+  width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 900; letter-spacing: -.5px;
+  color: #fff; opacity: .95;
+}
+.cl-name { font-size: 18px; font-weight: 800; color: var(--text); white-space: nowrap; letter-spacing: -.3px; }
+.cl-cat  { font-size: 11px; color: var(--text2); margin-top: 3px; }
+/* ── Hero AI OS tagline ── */
+.hero-panel-aios {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 22px; font-weight: 700; color: #1e40af;
+  background: rgba(29,78,216,.07); border: 1px solid rgba(29,78,216,.18);
+  border-radius: 8px; padding: 10px 18px; margin-bottom: 22px;
+}
+.hero-panel-sub { font-size: 28px; color: #334155; line-height: 1.9; margin-bottom: 26px; max-width: 600px; }
+
+/* ── Adobe Reader chrome ── */
+.acro-wrap { display: flex; flex-direction: column; flex: 1; min-height: 0; background: #525659; overflow: hidden; }
+.acro-titlebar {
+  background: #323639; padding: 4px 8px;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid #1c1f22; flex-shrink: 0;
+}
+.acro-logo-ai { font-size: 11px; font-weight: 900; color: #FA0F00; font-family: 'Times New Roman',serif; flex-shrink: 0; }
+.acro-titlebar-name { font-size: 9px; color: #b0b0b0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acro-winbtns { display: flex; gap: 3px; }
+.acro-winbtn { width: 14px; height: 14px; border-radius: 2px; background: rgba(255,255,255,.1); border: none; color: #aaa; font-size: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.acro-toolbar-row {
+  background: #f0f0f0; border-bottom: 1px solid #ccc;
+  padding: 3px 7px; display: flex; align-items: center; gap: 7px; flex-shrink: 0;
+}
+.acro-tb-btn { background: none; border: none; cursor: pointer; font-size: 11px; padding: 1px 3px; border-radius: 2px; color: #444; }
+.acro-tb-sep { width: 1px; height: 12px; background: #ccc; flex-shrink: 0; }
+.acro-tb-nav { display: flex; align-items: center; gap: 3px; margin-left: auto; font-size: 9px; color: #333; }
+.acro-tb-nav-btn { background: none; border: 1px solid #ccc; border-radius: 2px; cursor: pointer; font-size: 7px; padding: 1px 3px; color: #555; }
+.acro-pagebar { flex: 1; min-height: 0; background: #525659; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; }
+.acro-pagebar .pdf-doc { flex: 1; min-height: 0; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+
+/* ── Open button (Card 3) ── */
+.bk-open-btn {
+  background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.14);
+  border-radius: 5px; color: var(--text2); font-size: 10px; font-weight: 600;
+  padding: 3px 8px; cursor: pointer; font-family: inherit;
+  transition: background .15s; white-space: nowrap; flex-shrink: 0;
+}
+.bk-open-btn:hover { background: rgba(255,255,255,.18); }
+.bk-send { cursor: pointer; transition: background .15s; }
+.bk-send:hover { background: rgba(34,197,94,.12); }
+
+/* ── Meeting header (Card 2) ── */
+.min-meeting-hd {
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+  border-radius: 7px; padding: 7px 10px; font-size: 10px; color: var(--text3);
+  line-height: 1.9;
+}
+
+/* ── Document modal ── */
+.doc-modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.72); z-index: 2000;
+  display: none; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.doc-modal-overlay.show { display: flex; }
+.doc-modal {
+  border-radius: 8px; overflow: hidden;
+  width: min(540px, 92vw); max-height: 82vh;
+  display: flex; flex-direction: column;
+  box-shadow: 0 40px 120px rgba(0,0,0,.7);
+}
+.doc-modal-chrome {
+  background: #323639; padding: 6px 10px;
+  display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+}
+.doc-modal-left { display: flex; align-items: center; gap: 7px; }
+.doc-modal-filename { font-size: 9.5px; color: #b0b0b0; }
+.doc-modal-toolbar { background: #f0f0f0; border-bottom: 1px solid #d5d5d5; padding: 4px 8px; display: flex; gap: 8px; flex-shrink: 0; }
+.doc-modal-tb-btn { background: none; border: none; font-size: 12px; cursor: pointer; padding: 2px 4px; color: #555; border-radius: 2px; }
+.doc-modal-close { background: none; border: none; color: #aaa; cursor: pointer; font-size: 14px; padding: 2px 6px; border-radius: 2px; }
+.doc-modal-close:hover { background: rgba(255,255,255,.1); color: #fff; }
+.doc-modal-body { flex: 1; overflow-y: auto; background: #5a5d60; padding: 12px; }
+
+/* ── Outlook modal ── */
+.outlook-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 2100;
+  display: none; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.outlook-overlay.show { display: flex; }
+.outlook-window {
+  background: #fff; border-radius: 5px; overflow: hidden;
+  width: min(560px, 94vw); max-height: 86vh;
+  display: flex; flex-direction: column;
+  box-shadow: 0 40px 120px rgba(0,0,0,.65);
+}
+.outlook-chrome {
+  background: #0f3268; padding: 5px 8px;
+  display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+}
+.ol-chrome-title { display: flex; align-items: center; gap: 7px; font-size: 10.5px; color: rgba(255,255,255,.85); }
+.ol-logo-box { width: 16px; height: 16px; background: #fff; border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; color: #0f3268; flex-shrink: 0; }
+.ol-chrome-btns { display: flex; }
+.ol-win-btn { width: 26px; height: 22px; background: none; border: none; color: rgba(255,255,255,.8); font-size: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.ol-win-btn:hover { background: rgba(255,255,255,.15); }
+.ol-win-close:hover { background: #e81123; color: #fff; }
+.outlook-ribbon {
+  background: #f3f3f3; border-bottom: 1px solid #d0d0d0;
+  padding: 5px 10px; display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+}
+.ol-send-btn {
+  background: #0f3268; color: #fff; border: none; border-radius: 3px;
+  padding: 5px 14px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.ol-send-btn:hover { background: #1e4a9e; }
+.ol-ribbon-sep { width: 1px; height: 18px; background: #ccc; }
+.ol-ribbon-tool { font-size: 12px; color: #555; cursor: pointer; padding: 3px 6px; border-radius: 3px; }
+.ol-ribbon-tool:hover { background: rgba(0,0,0,.07); }
+.outlook-fields { border-bottom: 1px solid #e5e5e5; flex-shrink: 0; }
+.ol-field-row { display: flex; align-items: center; gap: 8px; padding: 5px 12px; border-bottom: 1px solid #f0f0f0; font-size: 12px; flex-wrap: wrap; }
+.ol-field-row:last-child { border-bottom: none; }
+.ol-field-lbl { color: #666; width: 40px; flex-shrink: 0; font-size: 11px; }
+.ol-field-pill { background: #dde5f3; border: 1px solid #adbde0; border-radius: 3px; padding: 1px 8px; font-size: 11px; color: #1a3a7e; }
+.ol-field-subject { font-size: 12px; color: #1a1a1a; font-weight: 600; flex: 1; }
+.ol-attach-chip { background: #f0f4fb; border: 1px solid #c8d8f0; border-radius: 3px; padding: 2px 8px; font-size: 10px; color: #2a4a8a; }
+.outlook-body { flex: 1; padding: 14px 16px; font-size: 12px; color: #1a1a1a; line-height: 1.95; overflow-y: auto; }
+
+/* ── COCKPIT SECTION ── */
+.cockpit-sec {
+  position: relative; z-index: 1;
+  padding: 100px 24px 80px;
+}
+.cockpit-inner { max-width: 1400px; margin: 0 auto; }
+.ck-demo-wrap {
+  border-radius: 18px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 40px 100px rgba(0,0,0,.5), 0 0 60px rgba(124,58,237,.1);
+}
+.ck-tabs {
+  display: flex; background: #080910;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  padding: 0 20px; overflow-x: auto;
+}
+.ck-tab {
+  padding: 15px 22px; background: transparent; border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text2); font-size: 14px; font-weight: 700;
+  font-family: inherit; cursor: pointer; white-space: nowrap;
+  transition: color .2s, border-color .2s;
+}
+.ck-tab.active { color: var(--violet); border-bottom-color: var(--purple); }
+.ck-tab:hover:not(.active) { color: var(--text2); }
+.ck-pane { display: none; background: #0c0e1c; padding: 26px; min-height: 500px; }
+.ck-pane.active { display: block; }
+.ck-ctx-bar {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 11.5px; color: var(--text3); font-weight: 600;
+  background: rgba(124,58,237,.06); border: 1px solid rgba(124,58,237,.14);
+  border-radius: 8px; padding: 8px 14px; margin-bottom: 18px;
+}
+.ck-ctx-dot {
+  width: 6px; height: 6px; background: var(--green); border-radius: 50%;
+  flex-shrink: 0; box-shadow: 0 0 6px var(--green); animation: pdot 2s infinite;
+}
+.ck-kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 18px; }
+.ck-kpi {
+  background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.06);
+  border-radius: 10px; padding: 14px 16px;
+}
+.ck-kpi-lbl { font-size: 12px; color: var(--text2); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+.ck-kpi-val { font-size: 26px; font-weight: 900; letter-spacing: -1px; line-height: 1; }
+.ck-kpi-delta { font-size: 11px; font-weight: 700; margin-top: 6px; }
+.ck-kpi-delta.up { color: var(--green); }
+.ck-main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.ck-col-hd { font-size: 13px; font-weight: 700; color: var(--text2); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+.ck-sched-list { display: flex; flex-direction: column; }
+.ck-sched-item { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.04); }
+.ck-sched-item:last-child { border-bottom: none; }
+.ck-sched-time { font-size: 11px; color: var(--text3); width: 42px; flex-shrink: 0; font-family: 'JetBrains Mono',monospace; padding-top: 2px; }
+.ck-sched-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.18); flex-shrink: 0; margin-top: 5px; }
+.ck-sched-dot.live { background: var(--green); box-shadow: 0 0 8px var(--green); animation: pdot 1.5s infinite; }
+.ck-sched-info { flex: 1; min-width: 0; }
+.ck-sched-name { font-size: 15px; font-weight: 700; color: var(--text); }
+.ck-sched-sub { font-size: 13px; color: var(--text2); margin-top: 2px; line-height: 1.5; }
+.ck-sched-badge { font-size: 10px; font-weight: 700; color: var(--green); background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.2); border-radius: 99px; padding: 2px 8px; flex-shrink: 0; align-self: center; }
+.ck-ai-list { display: flex; flex-direction: column; gap: 7px; }
+.ck-ai-rec { background: rgba(255,255,255,.02); border: 1px solid rgba(255,255,255,.06); border-radius: 9px; padding: 11px 13px; display: flex; gap: 10px; align-items: flex-start; cursor: pointer; transition: border-color .2s, background .2s; }
+.ck-ai-rec:hover { border-color: rgba(124,58,237,.3); background: rgba(124,58,237,.04); }
+.ck-ai-body { flex: 1; min-width: 0; }
+.ck-ai-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.ck-ai-detail { font-size: 13px; color: var(--text2); line-height: 1.7; }
+.ck-ai-badge { font-size: 10px; font-weight: 700; padding: 2px 9px; border-radius: 99px; flex-shrink: 0; align-self: flex-start; }
+.ck-ai-footer { font-size: 12px; color: var(--text2); background: rgba(124,58,237,.06); border: 1px solid rgba(124,58,237,.12); border-radius: 8px; padding: 8px 12px; margin-top: 4px; }
+
+/* Voice pane */
+.ck-voice-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; min-height: 440px; }
+.ck-voice-left { display: flex; flex-direction: column; gap: 18px; }
+.ck-voice-center { display: flex; flex-direction: column; align-items: center; gap: 16px; flex: 1; justify-content: center; }
+.ck-mic-btn {
+  width: 86px; height: 86px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--indigo));
+  border: none; cursor: pointer; font-size: 36px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 40px rgba(124,58,237,.5), inset 0 1px 0 rgba(255,255,255,.15);
+  transition: transform .15s, box-shadow .15s;
+}
+.ck-mic-btn:hover { transform: scale(1.06); }
+.ck-mic-btn.rec { animation: mic-rec 1s infinite; }
+@keyframes mic-rec {
+  0%,100% { box-shadow: 0 0 40px rgba(239,68,68,.5), 0 0 0 0 rgba(239,68,68,.3); background: linear-gradient(135deg, #dc2626, #7f1d1d); }
+  50%      { box-shadow: 0 0 50px rgba(239,68,68,.6), 0 0 0 16px rgba(239,68,68,0); background: linear-gradient(135deg, #ef4444, #991b1b); }
+}
+.ck-voice-label { font-size: 14px; color: var(--text2); font-weight: 600; }
+.ck-rec-status { font-size: 12px; color: #ef4444; font-weight: 700; display: none; }
+.ck-rec-status.show { display: block; }
+.ck-transcript { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 14px 18px; font-size: 14px; color: var(--text); line-height: 1.8; text-align: center; opacity: 0; transition: opacity .4s; }
+.ck-transcript.show { opacity: 1; }
+.ck-voice-right { display: flex; flex-direction: column; gap: 12px; }
+.ck-cal-wrap { flex: 1; background: rgba(255,255,255,.02); border: 1px solid rgba(255,255,255,.06); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.ck-cal-chrome { background: #1a73e8; padding: 10px 16px; display: flex; align-items: center; gap: 10px; }
+.ck-cal-chrome-title { font-size: 13px; font-weight: 700; color: #fff; flex: 1; }
+.ck-cal-body { flex: 1; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.ck-cal-existing { background: rgba(66,133,244,.12); border: 1px solid rgba(66,133,244,.25); border-radius: 7px; padding: 8px 12px; font-size: 12px; color: #93c5fd; }
+.ck-cal-new-evt { background: rgba(124,58,237,.16); border: 1px solid rgba(124,58,237,.4); border-radius: 8px; padding: 12px 14px; opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s; }
+.ck-cal-new-evt.show { opacity: 1; transform: translateY(0); }
+.ck-cal-new-lbl { font-size: 10px; font-weight: 700; color: var(--violet); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.ck-cal-new-title { font-size: 14px; font-weight: 800; color: var(--text); }
+.ck-cal-new-meta { font-size: 11px; color: var(--text2); margin-top: 4px; line-height: 1.7; }
+.ck-cal-ok { font-size: 11px; color: var(--green); font-weight: 700; margin-top: 6px; display: none; }
+.ck-cal-ok.show { display: block; }
+
+/* Post-meeting pane */
+.ck-meeting-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; min-height: 440px; }
+.ck-meeting-left { display: flex; flex-direction: column; gap: 14px; }
+.ck-meeting-right { display: flex; flex-direction: column; gap: 10px; }
+.ck-meeting-rec { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); border-radius: 10px; padding: 16px; display: flex; align-items: center; gap: 14px; }
+.ck-checklist { display: flex; flex-direction: column; gap: 7px; }
+.ck-check-item { font-size: 12.5px; color: var(--text2); display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: rgba(255,255,255,.02); border-radius: 7px; border: 1px solid rgba(255,255,255,.05); }
+.ck-check-icon { font-size: 14px; flex-shrink: 0; }
+.ck-out-item { background: rgba(255,255,255,.02); border: 1px solid rgba(255,255,255,.06); border-radius: 10px; padding: 13px 15px; opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s; }
+.ck-out-item.show { opacity: 1; transform: translateY(0); }
+.ck-out-title { font-size: 12px; font-weight: 700; color: var(--violet); margin-bottom: 7px; }
+.ck-out-body { font-size: 12px; color: var(--text2); line-height: 1.8; }
+
+/* Trio section expansion */
+.demo-trio-sec { padding: 100px 0 80px; max-width: none; }
+.demo-trio-hd { text-align: center; margin-bottom: 40px; padding: 0 48px; }
+.trio-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; border: 1px solid rgba(255,255,255,.07); border-radius: 16px; overflow: hidden; }
+.trio-card { border-radius: 0; border: none; border-right: 1px solid rgba(255,255,255,.07); min-height: 460px; position: relative; }
+.trio-card:last-child { border-right: none; }
+.trio-card:hover { box-shadow: none; }
+
+/* Narrator overlay */
+.trio-narrator {
+  display: none; position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 10;
+  flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.92);
+  text-align: center; padding: 24px; border-radius: 0;
+}
+.trio-narrator.show { display: flex; }
+.trio-narrator-text { font-size: 16px; font-weight: 800; color: #fff; line-height: 1.6; }
+.trio-narrator-sub { font-size: 12px; color: rgba(255,255,255,.5); margin-top: 10px; }
+.trio-narrator-bar { width: 32px; height: 3px; background: var(--purple); border-radius: 2px; margin: 14px auto 0; animation: dot-blink 1.2s infinite; }
+@keyframes dot-blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+/* Reset button */
+.trio-reset { display: none; width: calc(100% - 32px); margin: 0 16px 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 8px; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--text2); font-family: inherit; transition: background .15s; }
+.trio-reset:hover { background: rgba(255,255,255,.12); }
+.trio-reset.show { display: block; }
+
+/* ── QUOTE ESTIMATOR ── */
+.quote-sec {
+  position: relative; z-index: 1;
+  padding: 80px 48px 100px;
+  max-width: 1320px; margin: 0 auto;
+}
+.quote-wrap {
+  background: linear-gradient(135deg, rgba(124,58,237,.08), rgba(79,70,229,.05));
+  border: 1px solid rgba(124,58,237,.18);
+  border-radius: 22px; padding: 48px 56px;
+  max-width: 820px; margin: 0 auto;
+}
+.quote-step { display: none; }
+.quote-step.active { display: block; }
+.quote-step-hd { text-align: center; margin-bottom: 32px; }
+.quote-step-num { font-size: 11px; font-weight: 700; color: var(--violet); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.quote-step-q { font-size: 22px; font-weight: 900; color: var(--text); line-height: 1.4; }
+.quote-choices { display: flex; flex-direction: column; gap: 10px; }
+.quote-choice {
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px; padding: 16px 20px; cursor: pointer; text-align: left;
+  display: flex; align-items: center; gap: 14px;
+  transition: border-color .2s, background .2s;
+  font-family: inherit; color: var(--text); width: 100%;
+}
+.quote-choice:hover { border-color: rgba(124,58,237,.4); background: rgba(124,58,237,.06); }
+.quote-choice.selected { border-color: var(--purple); background: rgba(124,58,237,.12); }
+.quote-choice-icon { font-size: 22px; flex-shrink: 0; }
+.quote-choice-label { font-size: 15px; font-weight: 700; }
+.quote-choice-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.quote-next {
+  width: 100%; margin-top: 22px; padding: 14px;
+  background: linear-gradient(135deg, var(--purple), var(--indigo));
+  border: none; border-radius: 11px; color: #fff;
+  font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+  box-shadow: 0 4px 20px rgba(124,58,237,.35);
+  display: none;
+}
+.quote-next.show { display: block; }
+.quote-next:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(124,58,237,.5); }
+.quote-progress { display: flex; gap: 6px; justify-content: center; margin-bottom: 28px; }
+.quote-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.15); transition: background .3s; }
+.quote-dot.active { background: var(--purple); }
+.quote-result { display: none; text-align: center; }
+.quote-result.show { display: block; }
+.quote-result-range { font-size: 42px; font-weight: 900; letter-spacing: -2px; margin: 16px 0 8px; }
+.quote-result-sub { font-size: 14px; color: var(--text2); margin-bottom: 24px; line-height: 1.9; }
+.quote-result-note { font-size: 12px; color: var(--text3); margin-top: 14px; line-height: 1.8; }
+.quote-scope-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; text-align: left; }
+.quote-scope-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--text2); background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06); border-radius: 9px; padding: 10px 14px; }
+
+/* ── ROI INLINE SIMULATOR ── */
+.roi-inline {
+  margin: 40px 0 60px;
+  background: linear-gradient(135deg, rgba(124,58,237,.07), rgba(79,70,229,.04));
+  border: 1px solid rgba(124,58,237,.22); border-radius: 22px; overflow: hidden;
+}
+.roi-inline-top {
+  padding: 24px 32px 0; display: flex; align-items: center; gap: 14px;
+}
+.roi-inline-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(124,58,237,.12); border: 1px solid rgba(124,58,237,.28);
+  border-radius: 99px; padding: 4px 12px; font-size: 11px; font-weight: 700; color: var(--violet);
+}
+.roi-inline-title { font-size: 15px; font-weight: 700; color: var(--text2); }
+.roi-inline-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.roi-panel { padding: 28px 32px 32px; }
+.roi-panel-inputs { border-right: 1px solid rgba(255,255,255,.06); }
+.roi-panel-hd { font-size: 12px; font-weight: 700; color: var(--violet); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 22px; }
+.roi-q { margin-bottom: 22px; }
+.roi-q-lbl { font-size: 13px; font-weight: 700; color: var(--text2); margin-bottom: 10px; }
+.roi-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.roi-chip {
+  padding: 8px 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);
+  border-radius: 8px; color: var(--text2); font-size: 13px; font-weight: 600;
+  font-family: inherit; cursor: pointer; transition: border-color .15s, background .15s, color .15s;
+}
+.roi-chip:hover { border-color: rgba(124,58,237,.4); background: rgba(124,58,237,.06); color: var(--text); }
+.roi-chip.active { border-color: var(--purple); background: rgba(124,58,237,.18); color: #fff; }
+.roi-slider-row { display: flex; align-items: center; gap: 14px; }
+.roi-slider {
+  flex: 1; -webkit-appearance: none; height: 4px;
+  background: linear-gradient(90deg, var(--purple), rgba(255,255,255,.12));
+  border-radius: 2px; outline: none; cursor: pointer;
+}
+.roi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--violet); cursor: pointer; box-shadow: 0 0 10px rgba(124,58,237,.6);
+  border: 2px solid rgba(255,255,255,.2);
+}
+.roi-slider-lbl { font-size: 18px; font-weight: 900; color: var(--violet); white-space: nowrap; min-width: 52px; text-align: right; }
+.roi-metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.roi-metric {
+  background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06);
+  border-radius: 12px; padding: 14px 18px;
+}
+.roi-metric-lbl { font-size: 10px; font-weight: 700; color: var(--text3); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+.roi-metric-val { font-size: 26px; font-weight: 900; letter-spacing: -1px; line-height: 1.1; }
+.roi-metric-sub { font-size: 11px; color: var(--text3); margin-top: 4px; }
+.roi-placeholder-msg { font-size: 14px; color: var(--text3); text-align: center; padding: 60px 20px; line-height: 2; }
+.roi-cat-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.roi-cat-icon { font-size: 14px; flex-shrink: 0; width: 20px; text-align: center; }
+.roi-cat-name { font-size: 11px; font-weight: 600; color: var(--text2); width: 120px; flex-shrink: 0; line-height: 1.3; }
+.roi-cat-row .roi-slider { flex: 1; min-width: 80px; }
+.roi-cat-lbl { font-size: 13px; color: var(--text); font-weight: 800; white-space: nowrap; min-width: 36px; text-align: right; flex-shrink: 0; }
+.roi-cat-row.roi-no-ai .roi-cat-name { color: var(--text3); }
+.roi-cat-row.roi-no-ai .roi-slider { opacity: 0.3; }
+.roi-no-ai-badge { font-size: 9px; color: var(--text3); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); border-radius: 4px; padding: 1px 5px; white-space: nowrap; flex-shrink: 0; }
+.roi-total-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(124,58,237,.1); border: 1px solid rgba(124,58,237,.25);
+  border-radius: 10px; padding: 10px 14px; margin-top: 6px;
+}
+.roi-total-lbl { font-size: 11px; font-weight: 700; color: var(--violet); }
+.roi-total-val { font-size: 20px; font-weight: 900; color: var(--violet); }
+.roi-wage-toggle {
+  display: flex; gap: 3px; background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 3px;
+  margin-bottom: 10px; width: fit-content;
+}
+.roi-toggle-btn {
+  padding: 4px 14px; border: none; border-radius: 6px;
+  font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer;
+  background: transparent; color: var(--text2); transition: all .15s;
+}
+.roi-toggle-btn.active { background: var(--purple); color: #fff; }
+
+/* ── LEAD CAPTURE ── */
+.lead-sec {
+  position: relative; z-index: 1;
+  padding: 60px 48px;
+  background: linear-gradient(135deg, rgba(124,58,237,.06) 0%, rgba(79,70,229,.04) 100%);
+  border-top: 1px solid rgba(124,58,237,.14);
+  border-bottom: 1px solid rgba(124,58,237,.14);
+}
+.lead-inner { max-width: 680px; margin: 0 auto; text-align: center; }
+.lead-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(124,58,237,.1); border: 1px solid rgba(124,58,237,.25);
+  border-radius: 99px; padding: 5px 14px; font-size: 12px; font-weight: 700;
+  color: var(--violet); margin-bottom: 18px;
+}
+.lead-h { font-size: clamp(20px,2.8vw,32px); font-weight: 900; letter-spacing: -0.5px; margin-bottom: 10px; }
+.lead-sub { font-size: 15px; color: var(--text2); line-height: 1.9; margin-bottom: 24px; }
+.lead-form { display: flex; gap: 10px; max-width: 500px; margin: 0 auto; }
+.lead-input {
+  flex: 1; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+  border-radius: 10px; padding: 14px 18px; color: var(--text); font-size: 14px;
+  font-family: inherit; outline: none; transition: border-color .2s;
+}
+.lead-input:focus { border-color: rgba(124,58,237,.5); background: rgba(255,255,255,.09); }
+.lead-input::placeholder { color: var(--text3); }
+.lead-submit {
+  padding: 14px 22px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--purple), var(--indigo));
+  border: none; border-radius: 10px; color: #fff;
+  font-size: 14px; font-weight: 800; font-family: inherit; cursor: pointer;
+  box-shadow: 0 4px 18px rgba(124,58,237,.4); transition: transform .15s, box-shadow .15s;
+  white-space: nowrap;
+}
+.lead-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(124,58,237,.55); }
+.lead-note { font-size: 11px; color: var(--text3); margin-top: 12px; }
+.lead-success { display: none; background: rgba(52,211,153,.08); border: 1px solid rgba(52,211,153,.25); border-radius: 12px; padding: 20px; }
+.lead-success.show { display: block; }
+
+/* ── FLOATING CTA ── */
+.float-cta {
+  position: fixed; bottom: 28px; right: 28px; z-index: 500;
+  background: linear-gradient(135deg, var(--purple), var(--indigo));
+  border: none; border-radius: 14px; color: #fff; text-decoration: none;
+  padding: 14px 22px; font-size: 14px; font-weight: 800; font-family: inherit;
+  cursor: pointer; display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 8px 32px rgba(124,58,237,.55), 0 0 0 1px rgba(124,58,237,.3);
+  transition: transform .15s, box-shadow .15s, opacity .3s;
+  animation: float-in .5s ease .6s both;
+}
+.float-cta:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(124,58,237,.7); }
+@keyframes float-in { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* ── CLIENTS SOON ── */
+.clients-soon {
+  position: relative; z-index: 1;
+  padding: 64px 48px;
+  border-top: 1px solid rgba(255,255,255,.05);
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  background: rgba(255,255,255,.018);
+  text-align: center;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { flex-direction: column; padding: 90px 20px 40px; gap: 40px; }
+  .hero-r { flex: none; width: 100%; padding-bottom: 0; }
+  .hero-center { padding: 0 0 50px; }
+  .hero-full-img-wrap { height: auto; min-height: 440px; }
+  .hero-panel { width: 100%; background: #fff; padding: 80px 20px 40px; position: relative; top:auto; left:auto; bottom:auto; }
+  .hero-panel-sub { font-size: 20px; max-width: none; }
+  .hero-panel-h1 { white-space: normal; }
+  .hero-glow-orb { width: 80%; }
+  .trust-inner { grid-template-columns: repeat(2,1fr); }
+  .prob-grid, .pillar-grid, .demo-grid, .trio-grid { grid-template-columns: 1fr; }
+  .about-wrap { grid-template-columns: 1fr; }
+  .sec, .trust-strip { padding-left: 20px; padding-right: 20px; }
+  .cta-wrap { margin: 0 20px 60px; padding: 50px 28px; }
+  footer { padding: 28px 20px; flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-noise"></div>
+<div class="bg-grid"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AX Partners</div>
+  <div class="nav-links">
+    <a href="#solutions">サービス</a>
+    <a href="#demos">デモ</a>
+    <a href="#about">私たちについて</a>
+    <a href="#contact">相談する</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero hero-center">
+  <div class="hero-full-img-wrap reveal">
+    <img src="hero.png" alt="AI × 経営変革">
+    <div class="hero-shimmer"></div>
+    <div class="hero-panel">
+      <div class="hero-panel-badge">
+        <span class="hero-panel-dot"></span>AI Transformation Partner
+      </div>
+      <h1 class="hero-panel-h1">会社を学び、成長を支えるAI</h1>
+      <div class="hero-panel-aios">⚡ ボタン一つで、一瞬で完成するAI経営OS</div>
+      <p class="hero-panel-sub">社内データや過去の判断をもとに、今の会社に合った改善案と次の一手を提案します。</p>
+      <div class="hero-panel-btns">
+        <a href="#demos" class="hero-btn-primary">デモを体験する →</a>
+        <a href="#solutions" class="hero-btn-secondary">サービスを見る</a>
+      </div>
+      <div class="hero-panel-features">
+        <span>AI導入支援</span>
+        <span>業務自動化</span>
+        <span>データ活用</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-glow-orb"></div>
+</div>
+
+<!-- LEAD CAPTURE -->
+<div class="lead-sec" id="lead">
+  <div class="lead-inner reveal">
+    <div class="lead-badge">📋 無料チェックリスト配布中</div>
+    <h2 class="lead-h">AI導入前に確認すべき<br>7つのチェックポイント</h2>
+    <p class="lead-sub">「うちに合うAIは何か」「どこから始めるべきか」──<br>導入前に経営者が必ず確認すべき項目をまとめた実務チェックリストです。</p>
+    <div id="lead-form-wrap">
+      <div class="lead-form">
+        <input class="lead-input" type="email" id="lead-email" placeholder="会社メールアドレスを入力" autocomplete="email">
+        <button class="lead-submit" onclick="submitLead()">無料で受け取る →</button>
+      </div>
+      <p class="lead-note">✓ 登録後にPDFをお送りします　✓ 迷惑メールなし　✓ いつでも解除可能</p>
+    </div>
+    <div class="lead-success" id="lead-success">
+      <div style="font-size:28px;margin-bottom:10px">✅</div>
+      <div style="font-size:16px;font-weight:800;color:var(--green);margin-bottom:6px">ありがとうございます！</div>
+      <div style="font-size:14px;color:var(--text2)">ご入力のメールアドレスにチェックリストをお送りしました。<br>届かない場合は <span style="color:var(--violet)">contact@ax-partners.jp</span> までご連絡ください。</div>
+    </div>
+  </div>
+</div>
+
+<!-- COCKPIT -->
+<div class="cockpit-sec" id="cockpit">
+  <div class="cockpit-inner">
+    <div style="text-align:center;margin-bottom:36px" class="reveal">
+      <div class="sec-badge">AI DASHBOARD</div>
+      <h2 class="sec-h2">社長の分身AI — 経営ダッシュボード</h2>
+      <p class="sec-sub">会社のKPI・意思決定パターン・スケジュールを学習。AIが社長のマネジメントを代行し、今日やるべきことを毎朝提示する。</p>
+    </div>
+    <div class="ck-demo-wrap reveal d1">
+      <!-- Tabs -->
+      <div class="ck-tabs">
+        <button class="ck-tab active" onclick="showCkPane(0,this)">📊 ダッシュボード</button>
+        <button class="ck-tab" onclick="showCkPane(1,this)">🎙 音声で予定入力</button>
+        <button class="ck-tab" onclick="showCkPane(2,this)">📅 商談後 自動登録</button>
+      </div>
+      <!-- Pane 0: Dashboard -->
+      <div class="ck-pane active" id="ckp-0">
+        <div class="ck-ctx-bar">
+          <span class="ck-ctx-dot"></span>
+          コンテキスト学習済み ─ 社内KPI・過去意思決定92件・スケジュールを参照中
+        </div>
+        <div class="ck-kpi-grid">
+          <div class="ck-kpi">
+            <div class="ck-kpi-lbl">月次定期売上</div>
+            <div class="ck-kpi-val grad-text">¥3.24M</div>
+            <div class="ck-kpi-delta up">▲ +12% 先月比</div>
+          </div>
+          <div class="ck-kpi">
+            <div class="ck-kpi-lbl">今月の粗利</div>
+            <div class="ck-kpi-val" style="color:var(--green)">¥1.89M</div>
+            <div class="ck-kpi-delta up">▲ +8% 先月比</div>
+          </div>
+          <div class="ck-kpi">
+            <div class="ck-kpi-lbl">商談中リード</div>
+            <div class="ck-kpi-val" style="color:var(--yellow)">7 件</div>
+            <div class="ck-kpi-delta" style="color:var(--text3)">うち3件 決裁フェーズ</div>
+          </div>
+          <div class="ck-kpi">
+            <div class="ck-kpi-lbl">AI削減工数</div>
+            <div class="ck-kpi-val" style="color:var(--blue)">42 h</div>
+            <div class="ck-kpi-delta" style="color:var(--text3)">今月実績</div>
+          </div>
+        </div>
+        <div class="ck-main-grid">
+          <!-- Schedule -->
+          <div>
+            <div class="ck-col-hd">📅 今日のスケジュール — 2026年5月25日（月）</div>
+            <div class="ck-sched-list">
+              <div class="ck-sched-item">
+                <div class="ck-sched-time">10:00</div>
+                <div class="ck-sched-dot"></div>
+                <div class="ck-sched-info">
+                  <div class="ck-sched-name">経営会議（社内）</div>
+                  <div class="ck-sched-sub">参加者: 全役員 / 60分</div>
+                </div>
+              </div>
+              <div class="ck-sched-item">
+                <div class="ck-sched-time">14:00</div>
+                <div class="ck-sched-dot live"></div>
+                <div class="ck-sched-info">
+                  <div class="ck-sched-name">ホテルグランド京都 商談</div>
+                  <div class="ck-sched-sub">担当: 田中様 / 見積書回答含む</div>
+                </div>
+                <div class="ck-sched-badge">● 進行中</div>
+              </div>
+              <div class="ck-sched-item">
+                <div class="ck-sched-time">16:30</div>
+                <div class="ck-sched-dot"></div>
+                <div class="ck-sched-info">
+                  <div class="ck-sched-name">月次資金繰り確認</div>
+                  <div class="ck-sched-sub">CFO（バフェット）と / 30分</div>
+                </div>
+              </div>
+              <div class="ck-sched-item" style="border-bottom:none">
+                <div class="ck-sched-time" style="color:var(--violet)">18:30</div>
+                <div class="ck-sched-dot" style="background:rgba(167,139,250,.5)"></div>
+                <div class="ck-sched-info">
+                  <div class="ck-sched-name" style="color:var(--violet)">✨ AIが自動追加</div>
+                  <div class="ck-sched-sub">田中様フォローメール（商談完了 → 自動送付済み）</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- AI recs -->
+          <div>
+            <div class="ck-col-hd">🤖 AI社長代行 ─ 今日の優先アクション</div>
+            <div class="ck-ai-list">
+              <div class="ck-ai-rec">
+                <span style="font-size:16px">🔴</span>
+                <div class="ck-ai-body">
+                  <div class="ck-ai-title">田中建設 見積回答期限 本日まで</div>
+                  <div class="ck-ai-detail">過去パターンより：金額¥380万・決裁者は田中部長。2h以内回答で成約率87%。→ 今すぐ返答を推奨</div>
+                </div>
+                <div class="ck-ai-badge" style="color:#ef4444;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2)">TODAY</div>
+              </div>
+              <div class="ck-ai-rec">
+                <span style="font-size:16px">🟡</span>
+                <div class="ck-ai-body">
+                  <div class="ck-ai-title">EC広告予算 ¥50万枠の承認</div>
+                  <div class="ck-ai-detail">来週キャンペーンに影響。過去データより：このタイミングで承認 → ROAS 4.2倍の実績あり</div>
+                </div>
+                <div class="ck-ai-badge" style="color:#fbbf24;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2)">今週</div>
+              </div>
+              <div class="ck-ai-rec">
+                <span style="font-size:16px">🟢</span>
+                <div class="ck-ai-body">
+                  <div class="ck-ai-title">週次レポートの承認（Slack通知済み）</div>
+                  <div class="ck-ai-detail">3分で完了。承認後にAIが各部署へ自動展開します</div>
+                </div>
+                <div class="ck-ai-badge" style="color:var(--green);background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2)">3分</div>
+              </div>
+              <div class="ck-ai-footer">💡 AI が過去92件の意思決定データを参照し、優先順位を自動判定しました</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Pane 1: Voice input -->
+      <div class="ck-pane" id="ckp-1">
+        <div class="ck-voice-layout">
+          <div class="ck-voice-left">
+            <div class="ck-col-hd">🎙 音声で予定を入力する</div>
+            <p style="font-size:14px;color:var(--text2);line-height:1.9">マイクボタンを押して話すだけ。AIが内容を解析し、Googleカレンダーに自動で登録します。</p>
+            <div class="ck-voice-center" style="flex:1">
+              <button class="ck-mic-btn" id="ck-mic" onclick="startVoiceDemo()">🎙</button>
+              <div class="ck-voice-label" id="ck-voice-label">マイクを押して話す</div>
+              <div class="ck-rec-status" id="ck-rec-st">● 録音中... 話しかけてください</div>
+              <div class="ck-transcript" id="ck-transcript">
+                「来週の水曜日、午後2時に鈴木さんと新宿でランチミーティング」
+              </div>
+            </div>
+          </div>
+          <div class="ck-voice-right">
+            <div class="ck-col-hd">📅 Googleカレンダー ─ 自動登録結果</div>
+            <div class="ck-cal-wrap">
+              <div class="ck-cal-chrome">
+                <span style="font-size:16px">📅</span>
+                <span class="ck-cal-chrome-title">Googleカレンダー — 2026年5月</span>
+              </div>
+              <div class="ck-cal-body">
+                <div class="ck-cal-existing">10:00 経営会議（社内）</div>
+                <div class="ck-cal-existing">14:00 ホテルグランド京都 商談</div>
+                <div class="ck-cal-new-evt" id="ck-new-evt">
+                  <div class="ck-cal-new-lbl">✨ AI が自動追加</div>
+                  <div class="ck-cal-new-title">鈴木さん ランチミーティング</div>
+                  <div class="ck-cal-new-meta">📅 5月27日（水）14:00 — 15:00<br>📍 新宿（場所を自動抽出）</div>
+                  <div class="ck-cal-ok" id="ck-cal-ok">✓ Googleカレンダーに保存しました</div>
+                </div>
+              </div>
+            </div>
+            <div id="ck-voice-reset" style="display:none;margin-top:10px">
+              <button onclick="resetVoiceDemo()" style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:8px;color:var(--text2);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">↺ もう一度試す</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Pane 2: Post-meeting -->
+      <div class="ck-pane" id="ckp-2">
+        <div class="ck-meeting-layout">
+          <div class="ck-meeting-left">
+            <div class="ck-col-hd">📼 商談録音をドロップ</div>
+            <div class="ck-meeting-rec">
+              <span style="font-size:30px">🎙</span>
+              <div>
+                <div style="font-size:13px;font-weight:700;color:var(--text)">meeting_田中建設_0525.mp3</div>
+                <div style="font-size:11px;color:var(--text3);margin-top:3px">42分18秒 ／ 商談録音</div>
+              </div>
+            </div>
+            <div class="ck-col-hd" style="margin-top:4px">🤖 AIが自動処理する内容</div>
+            <div class="ck-checklist" id="ck-chk-list">
+              <div class="ck-check-item" id="chk-0"><span class="ck-check-icon">📝</span>議事録・アクションプランを生成</div>
+              <div class="ck-check-item" id="chk-1"><span class="ck-check-icon">📅</span>次回MTGをGoogleカレンダーに自動登録</div>
+              <div class="ck-check-item" id="chk-2"><span class="ck-check-icon">📧</span>フォローアップメールの下書きを作成</div>
+              <div class="ck-check-item" id="chk-3"><span class="ck-check-icon">💾</span>CRMに商談記録を保存</div>
+            </div>
+            <button class="trio-btn" id="ck-meeting-btn" onclick="startMeetingDemo()" style="margin-top:auto">🤖 AI処理を開始</button>
+          </div>
+          <div class="ck-meeting-right">
+            <div class="ck-col-hd">⚡ 出力結果（自動生成）</div>
+            <div class="ck-out-item" id="ck-out-0">
+              <div class="ck-out-title">📅 次回MTG — 自動カレンダー登録</div>
+              <div class="ck-out-body" style="background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);border-radius:8px;padding:10px 12px">
+                <div style="font-size:14px;font-weight:800;color:var(--violet)">6月3日（火）14:00 — 15:00</div>
+                <div style="font-size:12px;color:var(--text2);margin-top:4px">田中建設 定例MTG（2回目）</div>
+                <div style="font-size:11px;color:var(--green);margin-top:6px;font-weight:700">✓ Googleカレンダーに追加済み</div>
+              </div>
+            </div>
+            <div class="ck-out-item" id="ck-out-1">
+              <div class="ck-out-title">✅ アクションプラン（3件）</div>
+              <div class="ck-out-body">
+                <div style="display:flex;gap:8px;margin-bottom:5px"><span style="color:#ef4444;font-weight:700">①</span><span>見積書（¥380万）を本日中に送付 — @山田</span></div>
+                <div style="display:flex;gap:8px;margin-bottom:5px"><span style="color:#fbbf24;font-weight:700">②</span><span>サンプル品を6/1までに手配 — @鈴木</span></div>
+                <div style="display:flex;gap:8px"><span style="color:var(--green);font-weight:700">③</span><span>法務確認を週内に完了 — @法務担当</span></div>
+              </div>
+            </div>
+            <div class="ck-out-item" id="ck-out-2">
+              <div class="ck-out-title">📧 フォローメール下書き — 生成済み</div>
+              <div class="ck-out-body" style="background:#1a1d2b;border-radius:7px;padding:10px 12px;font-size:11px;line-height:1.9;color:var(--text2)">
+                田中様、本日はお時間をいただきありがとうございました。<br>
+                見積書を本日中にお送りします。サンプル品のご送付は6月1日頃を予定しております。
+                <div style="font-size:10px;color:var(--green);font-weight:700;margin-top:6px">✓ 下書き保存完了 — 確認して送信するだけ</div>
+              </div>
+            </div>
+            <div id="ck-meeting-reset" style="display:none">
+              <button onclick="resetMeetingDemo()" style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:8px;color:var(--text2);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">↺ もう一度試す</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DEMO TRIO -->
+<div class="demo-trio-sec">
+  <div class="demo-trio-hd">
+    <h2 class="reveal">ボタン1つで<span class="grad-text">一瞬で完成</span></h2>
+    <p class="reveal d1">今まで時間をかけていた作業が、AIで即座に終わります。</p>
+  </div>
+  <div class="trio-grid">
+
+    <!-- Card 1: 見積書 -->
+    <div class="trio-card">
+      <div class="trio-narrator show" id="tc0-nar" onclick="dismissNarrator(0)" style="cursor:pointer">
+        <div class="trio-narrator-text">お客様から<br>見積もり依頼のメールが届く</div>
+        <div class="trio-narrator-sub">クリックで実際のメールを確認</div>
+        <div class="trio-narrator-bar"></div>
+      </div>
+      <div class="trio-card-header">
+        <div class="trio-card-icon">📄</div>
+        <div><div class="trio-card-title">AI 見積書生成</div><div class="trio-card-sub">メール → 見積書PDF を0.9秒</div></div>
+      </div>
+      <div class="trio-input" id="tc0-inp">
+        <div class="gmail-wrap">
+          <div class="gmail-topbar">
+            <div class="gmail-g">M</div>
+            <span class="gmail-topbar-label">受信トレイ</span>
+            <span class="gmail-topbar-badge">1件の新着</span>
+          </div>
+          <div class="gmail-row">
+            <div class="gmail-avatar">山</div>
+            <div class="gmail-row-body">
+              <div class="gmail-row-top">
+                <span class="gmail-row-sender">山田 太郎（ホテルグランド京都）</span>
+                <span class="gmail-row-time">14:32</span>
+              </div>
+              <div class="gmail-row-subject">【見積依頼】6月分リネン類の発注について</div>
+              <div class="gmail-row-preview">シングルシーツ 255枚・枕カバー 170枚・バスタオル 255枚のお見積をいただけますでしょうか。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="trio-btn-wrap" id="tc0-btnw">
+        <button class="trio-btn" onclick="tCard0()">🤖 これを自動で読み込むと…</button>
+      </div>
+      <button class="trio-reset" id="tc0-reset" onclick="resetTrio(0)">↺ もう一度試す</button>
+      <div class="trio-output" id="tc0-out">
+        <div class="acro-wrap">
+          <!-- Adobe Reader title bar -->
+          <div class="acro-titlebar">
+            <span class="acro-logo-ai">Ai</span>
+            <span class="acro-titlebar-name">見積書_Q-2026-0524-001.pdf — Adobe Acrobat Reader DC</span>
+            <div class="acro-winbtns">
+              <button class="acro-winbtn">—</button>
+              <button class="acro-winbtn">⬜</button>
+              <button class="acro-winbtn">✕</button>
+            </div>
+          </div>
+          <!-- Toolbar -->
+          <div class="acro-toolbar-row">
+            <button class="acro-tb-btn">🏠</button>
+            <div class="acro-tb-sep"></div>
+            <button class="acro-tb-btn">🔍</button>
+            <button class="acro-tb-btn">🖨</button>
+            <button class="acro-tb-btn">⬇</button>
+            <button class="acro-tb-btn">✏️</button>
+            <div class="acro-tb-sep"></div>
+            <div class="acro-tb-nav">
+              <button class="acro-tb-nav-btn">◀</button>
+              <span style="font-size:9px;color:#333;padding:0 4px">1 / 1</span>
+              <button class="acro-tb-nav-btn">▶</button>
+            </div>
+          </div>
+          <!-- Page area -->
+          <div class="acro-pagebar">
+            <div class="pdf-doc">
+              <div class="pdf-hd-bar">
+                <div class="pdf-hd-company">花嫁わた株式会社</div>
+                <div class="pdf-hd-title">御 見 積 書</div>
+                <div class="pdf-hd-meta"><span>No. Q-2026-0524-001</span><span>2026年5月24日</span></div>
+              </div>
+              <div class="pdf-client-row">
+                <div><div class="pdf-client-name">ホテルグランド京都 御中</div><div class="pdf-client-sub">山田 様</div></div>
+                <div class="pdf-validity"><div class="pdf-val-lbl">有効期限</div><div class="pdf-val-date">2026年6月24日</div></div>
+              </div>
+              <table class="pdf-table">
+                <thead><tr><th>品目</th><th>数量</th><th>単価</th><th>金額</th></tr></thead>
+                <tbody>
+                  <tr class="tri" id="tc0-i0"><td>シングルシーツ（綿100%）</td><td>255枚</td><td>¥1,200</td><td>¥306,000</td></tr>
+                  <tr class="tri" id="tc0-i1"><td>枕カバー（綿100%）</td><td>170枚</td><td>¥650</td><td>¥110,500</td></tr>
+                  <tr class="tri" id="tc0-i2"><td>バスタオル（厚手）</td><td>255枚</td><td>¥850</td><td>¥216,750</td></tr>
+                  <tr class="tri" id="tc0-i3"><td>フェイスタオル</td><td>255枚</td><td>¥420</td><td>¥107,100</td></tr>
+                </tbody>
+              </table>
+              <div class="pdf-calc tri" id="tc0-i4">
+                <div class="pdf-calc-row"><span>小計</span><span>¥740,350</span></div>
+                <div class="pdf-calc-row"><span>消費税（10%）</span><span>¥74,035</span></div>
+                <div class="pdf-calc-total"><span>合計金額</span><span>¥814,385</span></div>
+              </div>
+              <div class="pdf-ai-row tri" id="tc0-i5">
+                <span class="pdf-ai-badge">⚡ AI生成完了</span>
+                <span class="pdf-ai-time-txt" id="tc0-time">計測中...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: AI議事録 -->
+    <div class="trio-card">
+      <div class="trio-narrator show" id="tc1-nar" onclick="dismissNarrator(1)" style="cursor:pointer">
+        <div class="trio-narrator-text">会議を録音し<br>MP3ファイルを入れると…</div>
+        <div class="trio-narrator-sub">クリックでMP3ファイルを確認</div>
+        <div class="trio-narrator-bar"></div>
+      </div>
+      <div class="trio-card-header">
+        <div class="trio-card-icon">🎙</div>
+        <div><div class="trio-card-title">AI 議事録作成</div><div class="trio-card-sub">録音 → アクションプラン 30秒</div></div>
+      </div>
+      <div class="trio-input" id="tc1-inp">
+        <div class="mini-rec">
+          <div style="font-size:30px">🎙</div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--text)">meeting_0524.mp3</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:3px">18分24秒　商談録音</div>
+          </div>
+        </div>
+      </div>
+      <div class="trio-btn-wrap" id="tc1-btnw">
+        <button class="trio-btn" onclick="tCard1()">🤖 AIが議事録を自動作成</button>
+      </div>
+      <button class="trio-reset" id="tc1-reset" onclick="resetTrio(1)">↺ もう一度試す</button>
+      <div class="trio-output" id="tc1-out">
+        <div class="trio-loading" id="tc1-loading">
+          <div class="trio-loading-lbl">⚡ GPT-4o が音声を解析中...</div>
+          <div class="trio-loading-bar"><div class="trio-loading-bar-inner"></div></div>
+          <div class="trio-loading-sub">文字起こし → アクション抽出 → TODO生成</div>
+        </div>
+        <div class="min-output" id="tc1-result" style="display:none">
+          <div class="min-timer-row">
+            <span style="font-size:10px;color:var(--violet);font-weight:700">⚡ GPT-4o 処理中</span>
+            <span class="min-timer" id="tc1-time">計測中...</span>
+          </div>
+          <div class="min-meeting-hd tri" id="tc1-i0">
+            <div>📅 2026年5月24日（土）14:00〜14:45</div>
+            <div>👥 田中様（ホテルグランド京都）・山田・鈴木</div>
+          </div>
+          <div class="min-section-lbl tri" id="tc1-i1">▶ 次のアクション</div>
+          <div class="min-next-box">
+            <div class="min-action-row tri" id="tc1-i2">
+              <span class="min-action-n">①</span><span class="min-action-t">増量（300枚）ベースの見積書を再作成・送付</span><span class="min-action-dl">今週中</span>
+            </div>
+            <div class="min-action-row tri" id="tc1-i3">
+              <span class="min-action-n">②</span><span class="min-action-t">契約書改定版を法務に確認依頼</span><span class="min-action-dl">来週まで</span>
+            </div>
+            <div class="min-action-row tri" id="tc1-i4">
+              <span class="min-action-n">③</span><span class="min-action-t">防水シーツのサンプルを手配・発送</span><span class="min-action-dl">5/30</span>
+            </div>
+            <div class="min-action-row tri" id="tc1-i5">
+              <span class="min-action-n">④</span><span class="min-action-t">次回定例MTGの日程を調整・設定</span><span class="min-action-dl">6/10</span>
+            </div>
+          </div>
+          <div class="min-section-lbl tri" id="tc1-i6">✅ TODO（担当・期限付き）</div>
+          <div class="min-todo-row tri" id="tc1-i7" style="border-color:#ef4444">
+            <div class="min-todo-top">
+              <span style="color:#ef4444;font-weight:700">🔴 HIGH @山田</span>
+              <span style="color:var(--text3)">5/28</span>
+            </div>
+            <div class="min-todo-task">シングルシーツ300枚ベースで見積再送</div>
+            <div class="min-todo-detail">単価・振込期日を明記してメール送付</div>
+          </div>
+          <div class="min-todo-row tri" id="tc1-i8" style="border-color:#fbbf24">
+            <div class="min-todo-top">
+              <span style="color:#fbbf24;font-weight:700">🟡 MED @鈴木</span>
+              <span style="color:var(--text3)">6/3</span>
+            </div>
+            <div class="min-todo-task">取引基本契約書の改定版を法務確認</div>
+            <div class="min-todo-detail">支払期限条項の変更箇所を重点チェック</div>
+          </div>
+          <div class="tri" id="tc1-i9" style="font-size:10px;color:var(--green);font-weight:700;text-align:center;padding:4px 0">✓ 議事録保存完了 — GPT-4o</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: 書類一括 -->
+    <div class="trio-card">
+      <div class="trio-narrator show" id="tc2-nar" onclick="dismissNarrator(2)" style="cursor:pointer">
+        <div class="trio-narrator-text">取引先情報を<br>1回入力するだけで…</div>
+        <div class="trio-narrator-sub">クリックで入力フォームを確認</div>
+        <div class="trio-narrator-bar"></div>
+      </div>
+      <div class="trio-card-header">
+        <div class="trio-card-icon">📁</div>
+        <div><div class="trio-card-title">書類 一括生成</div><div class="trio-card-sub">入力1回 → 4書類を瞬時生成</div></div>
+      </div>
+      <div class="trio-input" id="tc2-inp">
+        <div class="mini-form">
+          <div class="mini-form-row"><span class="mini-form-lbl">取引先</span><span class="mini-form-val">ホテルグランド京都</span></div>
+          <div class="mini-form-row"><span class="mini-form-lbl">担当者</span><span class="mini-form-val">山田 様</span></div>
+          <div class="mini-form-row"><span class="mini-form-lbl">金額</span><span class="mini-form-val">¥740,350</span></div>
+          <div class="mini-form-row"><span class="mini-form-lbl">契約種別</span><span class="mini-form-val">継続取引</span></div>
+        </div>
+      </div>
+      <div class="trio-btn-wrap" id="tc2-btnw">
+        <button class="trio-btn" onclick="tCard2()">🤖 書類を一括生成</button>
+      </div>
+      <button class="trio-reset" id="tc2-reset" onclick="resetTrio(2)">↺ もう一度試す</button>
+      <div class="trio-output" id="tc2-out">
+        <div class="bk-output">
+          <div class="bk-timer-row">
+            <span style="font-size:10px;color:var(--violet);font-weight:700">⚡ 書類生成中</span>
+            <span class="bk-timer" id="tc2-time">計測中...</span>
+          </div>
+          <div class="bk-doc-row tri" id="tc2-i0"><span class="bk-doc-icon">📊</span><span class="bk-doc-name">見積書.pdf</span><span class="bk-doc-ok">✓ 完了</span><span class="bk-doc-ms">0.3秒</span><button class="bk-open-btn" onclick="openDocModal('mitsumori')">開く</button></div>
+          <div class="bk-doc-row tri" id="tc2-i1"><span class="bk-doc-icon">💰</span><span class="bk-doc-name">請求書.pdf</span><span class="bk-doc-ok">✓ 完了</span><span class="bk-doc-ms">0.5秒</span><button class="bk-open-btn" onclick="openDocModal('seikyusho')">開く</button></div>
+          <div class="bk-doc-row tri" id="tc2-i2"><span class="bk-doc-icon">📝</span><span class="bk-doc-name">取引基本契約書.pdf</span><span class="bk-doc-ok">✓ 完了</span><span class="bk-doc-ms">0.9秒</span><button class="bk-open-btn" onclick="openDocModal('keiyakusho')">開く</button></div>
+          <div class="bk-doc-row tri" id="tc2-i3"><span class="bk-doc-icon">🎤</span><span class="bk-doc-name">商談議事録.md</span><span class="bk-doc-ok">✓ 完了</span><span class="bk-doc-ms">1.3秒</span><button class="bk-open-btn" onclick="openDocModal('gijiroku')">開く</button></div>
+          <div class="bk-send tri" id="tc2-i4" onclick="openOutlookModal()">
+            <span style="font-size:18px">📧</span>
+            <div><div class="bk-send-text">書類を選んで取引先へ送付</div><div class="bk-send-sub" id="tc2-done">クリックしてメール作成</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-stat reveal">
+      <div class="trust-num" data-target="95" data-suffix="%">0%</div>
+      <div class="trust-label">書類作成工数 削減率</div>
+    </div>
+    <div class="trust-stat reveal d1">
+      <div class="trust-num" data-target="42" data-suffix="h">0h</div>
+      <div class="trust-label">月間 平均AI削減工数</div>
+    </div>
+    <div class="trust-stat reveal d2">
+      <div class="trust-num" data-target="3" data-suffix="倍">0倍</div>
+      <div class="trust-label">意思決定スピード（平均）</div>
+    </div>
+    <div class="trust-stat reveal d3">
+      <div class="trust-num" data-target="30" data-suffix="秒">0秒</div>
+      <div class="trust-label">議事録→アクションプラン</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<div class="sec" id="problems">
+  <div class="reveal">
+    <div class="sec-badge">PROBLEM</div>
+    <h2 class="sec-h2">経営者の時間は<br>なぜなくなるのか</h2>
+    <p class="sec-sub">本来やるべき「判断」ではなく、やらなくていい「作業」に追われている。</p>
+  </div>
+  <div class="prob-grid">
+    <div class="prob-card reveal">
+      <div class="prob-icon"><img src="2c4e2275-92ca-46fd-b13c-fd7b64f0214c.png" alt="" style="width:60px;height:60px"></div>
+      <div class="prob-title">書類作成に何時間も費やす</div>
+      <div class="prob-desc">見積書・請求書・契約書・議事録——毎回ゼロから作っていませんか？繰り返し作業がトップの時間を奪い続けています。</div>
+    </div>
+    <div class="prob-card reveal d1">
+      <div class="prob-icon"><img src="ce19672b-7047-46c3-92dc-85d6a271030c.png" alt="" style="width:60px;height:60px"></div>
+      <div class="prob-title">商談・顧客情報が属人化する</div>
+      <div class="prob-desc">「あの商談どうだったっけ」「誰が何を約束したっけ」——記録も共有もなく、経験値が会社に蓄積されない。</div>
+    </div>
+    <div class="prob-card reveal d2">
+      <div class="prob-icon"><img src="f14f562a-7d1d-4454-8856-194e9d36f7bc.png" alt="" style="width:60px;height:60px"></div>
+      <div class="prob-title">データがあっても判断できない</div>
+      <div class="prob-desc">Excelやレポートはあるのに「で、何をすればいい？」と迷う。データと意思決定の間に、埋まらないギャップがある。</div>
+    </div>
+  </div>
+</div>
+
+<!-- SOLUTION PILLARS -->
+<div class="sec" id="solutions">
+  <div class="reveal">
+    <div class="sec-badge">SOLUTION</div>
+    <h2 class="sec-h2">AX Partnersが<br>変える3つのこと</h2>
+    <p class="sec-sub">「ツールを入れる」のではなく、経営構造ごと変える。すでに稼働中のシステムで実証されています。</p>
+  </div>
+  <div class="pillar-grid">
+    <div class="pillar-card reveal">
+      <div class="pillar-num">01 / STRATEGY</div>
+      <div class="pillar-icon"><img src="b8a42312-0d5c-4a1b-bf7a-0706eb7dd5b7.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px"></div>
+      <div class="pillar-title">経営判断を<br>速くする</div>
+      <div class="pillar-desc">AI参謀が社長の右腕に。売上・KPI・顧客動向をリアルタイム分析し「今、何をすべきか」を即提示。意思決定の速度が3倍になります。</div>
+      <div class="tags">
+        <span class="tag">AI経営コックピット</span>
+        <span class="tag">リアルタイム分析</span>
+        <span class="tag">意思決定AI</span>
+      </div>
+    </div>
+    <div class="pillar-card reveal d1">
+      <div class="pillar-num">02 / AUTOMATION</div>
+      <div class="pillar-icon"><img src="45c06b4f-19b5-4de3-9a92-bd4b886fa377.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px"></div>
+      <div class="pillar-title">業務を<br>丸ごと自動化する</div>
+      <div class="pillar-desc">見積書・請求書・契約書・議事録——メールを貼り付けるだけで書類が一括生成。録音から30秒でアクションプランが完成します。</div>
+      <div class="tags">
+        <span class="tag">AI BackOffice</span>
+        <span class="tag">SynFlow自動見積</span>
+        <span class="tag">AI議事録</span>
+      </div>
+    </div>
+    <div class="pillar-card reveal d2">
+      <div class="pillar-num">03 / EC GROWTH</div>
+      <div class="pillar-icon"><img src="da326aeb-1622-40ec-8738-28fb1a5f73c4.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px"></div>
+      <div class="pillar-title">EC売上を<br>最大化する</div>
+      <div class="pillar-desc">Amazon広告の自動最適化・SEO戦略・Shopify移行まで。EC専門AIが売上データを分析し、利益率改善のアクションを毎日提案します。</div>
+      <div class="tags">
+        <span class="tag">Amazon広告AI</span>
+        <span class="tag">SEOキーワード</span>
+        <span class="tag">EC収益最大化</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DEMO SHOWCASE -->
+<div class="sec" id="demos">
+  <div class="reveal">
+    <div class="sec-badge">LIVE DEMO</div>
+    <h2 class="sec-h2">実際に動いているAIを<br>今すぐ体験できます</h2>
+    <p class="sec-sub">すべて本番稼働中のシステムです。クリックして触れてください。</p>
+  </div>
+
+  <!-- ROI INLINE SIMULATOR -->
+  <div class="roi-inline reveal d1" id="roi-inline">
+    <div class="roi-inline-top">
+      <div class="roi-inline-badge">⚡ LIVE CALCULATOR</div>
+      <div class="roi-inline-title">担当者の仕事量を入力して、AIが削減できる時間とコストを試算する</div>
+    </div>
+    <div class="roi-inline-grid">
+      <!-- Inputs -->
+      <div class="roi-panel roi-panel-inputs">
+        <div class="roi-panel-hd">📋 担当者の仕事量を入力</div>
+
+        <div class="roi-q">
+          <div class="roi-q-lbl">業務別・1日平均の時間</div>
+          <div class="roi-cat-row">
+            <div class="roi-cat-icon">📧</div>
+            <div class="roi-cat-name">メール・問い合わせ対応</div>
+            <input type="range" class="roi-slider" min="0" max="4" step="0.5" value="1" oninput="updateRoiCat(0,this.value)">
+            <div class="roi-cat-lbl"><span id="roi-cat-0">1</span>h</div>
+          </div>
+          <div class="roi-cat-row">
+            <div class="roi-cat-icon">📝</div>
+            <div class="roi-cat-name">記録・書類作成</div>
+            <input type="range" class="roi-slider" min="0" max="4" step="0.5" value="0.5" oninput="updateRoiCat(1,this.value)">
+            <div class="roi-cat-lbl"><span id="roi-cat-1">0.5</span>h</div>
+          </div>
+          <div class="roi-cat-row">
+            <div class="roi-cat-icon">💰</div>
+            <div class="roi-cat-name">請求書・経理書類の処理</div>
+            <input type="range" class="roi-slider" min="0" max="4" step="0.5" value="0.5" oninput="updateRoiCat(2,this.value)">
+            <div class="roi-cat-lbl"><span id="roi-cat-2">0.5</span>h</div>
+          </div>
+          <div class="roi-cat-row">
+            <div class="roi-cat-icon">🤝</div>
+            <div class="roi-cat-name">会議・ミーティング</div>
+            <input type="range" class="roi-slider" min="0" max="4" step="0.5" value="1" oninput="updateRoiCat(3,this.value)">
+            <div class="roi-cat-lbl"><span id="roi-cat-3">1</span>h</div>
+          </div>
+          <div class="roi-cat-row roi-no-ai">
+            <div class="roi-cat-icon">🚗</div>
+            <div class="roi-cat-name">移動・営業先での打ち合わせ</div>
+            <input type="range" class="roi-slider" min="0" max="4" step="0.5" value="1" oninput="updateRoiCat(4,this.value)">
+            <div class="roi-cat-lbl"><span id="roi-cat-4">1</span>h</div>
+            <div class="roi-no-ai-badge">AI削減対象外</div>
+          </div>
+          <div class="roi-cat-row">
+            <div class="roi-cat-icon">📊</div>
+            <div class="roi-cat-name">データ入力・集計</div>
+            <input type="range" class="roi-slider" min="0" max="4" step="0.5" value="0.5" oninput="updateRoiCat(5,this.value)">
+            <div class="roi-cat-lbl"><span id="roi-cat-5">0.5</span>h</div>
+          </div>
+          <div class="roi-cat-row">
+            <div class="roi-cat-icon">📋</div>
+            <div class="roi-cat-name">報告書・提案書作成</div>
+            <input type="range" class="roi-slider" min="0" max="4" step="0.5" value="0.5" oninput="updateRoiCat(6,this.value)">
+            <div class="roi-cat-lbl"><span id="roi-cat-6">0.5</span>h</div>
+          </div>
+          <div class="roi-cat-row">
+            <div class="roi-cat-icon">📞</div>
+            <div class="roi-cat-name">電話・社内連絡・調整</div>
+            <input type="range" class="roi-slider" min="0" max="4" step="0.5" value="0.5" oninput="updateRoiCat(7,this.value)">
+            <div class="roi-cat-lbl"><span id="roi-cat-7">0.5</span>h</div>
+          </div>
+          <div class="roi-total-bar">
+            <div>
+              <div class="roi-total-lbl">合計手作業時間</div>
+              <div style="font-size:10px;color:var(--text3);margin-top:2px">（うちAI削減可能: <span id="roi-ai-reducible">4.5</span>h/日）</div>
+            </div>
+            <div class="roi-total-val"><span id="roi-cat-total">5.5</span>h / 日</div>
+          </div>
+        </div>
+
+        <div class="roi-q" style="margin-bottom:0">
+          <div class="roi-q-lbl">担当者の平均月給（想定）</div>
+          <div class="roi-chips" id="roi-monthly-chips">
+            <button class="roi-chip" onclick="setRoiMonthly(250000,this)">〜¥25万</button>
+            <button class="roi-chip" onclick="setRoiMonthly(400000,this)">¥40万〜</button>
+            <button class="roi-chip" onclick="setRoiMonthly(650000,this)">¥65万〜</button>
+            <button class="roi-chip" onclick="setRoiMonthly(1000000,this)">¥100万〜</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="roi-panel">
+        <div class="roi-panel-hd">⚡ 試算結果</div>
+        <div class="roi-placeholder-msg" id="roi-placeholder">← 担当者の月給を選択すると<br>削減効果が即座に表示されます</div>
+        <div id="roi-result-body" style="display:none">
+          <div class="roi-metric" style="margin-bottom:10px">
+            <div class="roi-metric-lbl">1日あたりAI削減可能時間</div>
+            <div class="roi-metric-val grad-text" id="rr-weekly">—</div>
+            <div class="roi-metric-sub">時間 / 日（移動・打ち合わせを除く）</div>
+          </div>
+          <div class="roi-metric-grid">
+            <div class="roi-metric">
+              <div class="roi-metric-lbl">年間削減時間</div>
+              <div class="roi-metric-val" style="color:var(--violet)" id="rr-hours">—</div>
+              <div class="roi-metric-sub">時間 / 年</div>
+            </div>
+            <div class="roi-metric">
+              <div class="roi-metric-lbl">年間コスト削減</div>
+              <div class="roi-metric-val" style="color:var(--green)" id="rr-cost">—</div>
+              <div class="roi-metric-sub">円 / 年（概算）</div>
+            </div>
+          </div>
+          <div class="roi-metric" style="background:rgba(52,211,153,.06);border-color:rgba(52,211,153,.2);margin-bottom:16px">
+            <div class="roi-metric-lbl">月換算の削減コスト</div>
+            <div class="roi-metric-val" style="color:var(--green)" id="rr-monthly-saved">—</div>
+            <div class="roi-metric-sub">円 / 月（概算）</div>
+          </div>
+          <div style="font-size:11px;color:var(--text3);line-height:1.8;margin-bottom:16px">※ 試算は参考値です。実際の削減効果は業務内容・導入範囲により異なります。</div>
+          <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" class="btn-grad" style="display:block;width:100%;text-align:center;font-size:14px;padding:13px 20px;cursor:pointer;color:#fff;border:none;font-family:inherit;font-weight:800">📋 この削減効果で概算見積もりを出す →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-grid">
+
+    <!-- SynFlow -->
+    <a class="demo-card reveal" href="../10_hotel-quote/index.html" target="_blank">
+      <div class="demo-preview">
+        <iframe src="../10_hotel-quote/index.html" scrolling="no" tabindex="-1" loading="lazy"></iframe>
+        <div class="demo-prev-overlay"></div>
+      </div>
+      <div class="demo-info">
+        <div class="demo-cat">SynFlow — 受発注自動化</div>
+        <div class="demo-title">メール → 見積書 を0.9秒で生成</div>
+        <div class="demo-desc">ホテルからのメールを貼り付けるだけ。AIが品目・数量を自動抽出し、見積書PDFをその場で作成します。不足情報は音声で補足。</div>
+        <div class="demo-cta">デモを体験する <span class="demo-cta-arrow">→</span></div>
+      </div>
+    </a>
+
+    <!-- BackOffice -->
+    <a class="demo-card reveal d1" href="../06_backoffice/index.html" target="_blank">
+      <div class="demo-preview">
+        <iframe src="../06_backoffice/index.html" scrolling="no" tabindex="-1" loading="lazy"></iframe>
+        <div class="demo-prev-overlay"></div>
+      </div>
+      <div class="demo-info">
+        <div class="demo-cat">AI BackOffice — 書類 + 議事録</div>
+        <div class="demo-title">書類4点 + 議事録を一括自動生成</div>
+        <div class="demo-desc">見積書・請求書・取引基本契約書・議事録をワンクリックで生成。録音ファイルをアップするとアクションプランまで30秒で完成。</div>
+        <div class="demo-cta">デモを体験する <span class="demo-cta-arrow">→</span></div>
+      </div>
+    </a>
+
+    <!-- ROI Simulator -->
+    <a class="demo-card reveal" href="../07_roi-simulator/index.html" target="_blank">
+      <div class="demo-preview">
+        <iframe src="../07_roi-simulator/index.html" scrolling="no" tabindex="-1" loading="lazy"></iframe>
+        <div class="demo-prev-overlay"></div>
+      </div>
+      <div class="demo-info">
+        <div class="demo-cat">ROI Simulator — 効果測定</div>
+        <div class="demo-title">AI導入後の投資対効果（ROI）をリアルタイム試算</div>
+        <div class="demo-desc">現在の時給・工数を入力するだけで年間削減コストと投資回収期間が即座に算出。新規採用とAI導入の比較シミュレーションも可能。</div>
+        <div class="demo-cta">ROIを計算する <span class="demo-cta-arrow">→</span></div>
+      </div>
+    </a>
+
+    <!-- Cockpit -->
+    <a class="demo-card reveal d1" href="#cockpit">
+      <div class="demo-preview">
+        <div class="demo-mock">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;padding:10px">
+            <div style="background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.2);border-radius:10px;padding:14px;text-align:center">
+              <div style="font-size:22px;font-weight:900;color:#a78bfa">¥3.8M</div>
+              <div style="font-size:10px;color:#475569;margin-top:4px">MRR</div>
+            </div>
+            <div style="background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.15);border-radius:10px;padding:14px;text-align:center">
+              <div style="font-size:22px;font-weight:900;color:#34d399">+12%</div>
+              <div style="font-size:10px;color:#475569;margin-top:4px">前月比</div>
+            </div>
+            <div style="background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.15);border-radius:10px;padding:14px;text-align:center;grid-column:1/-1">
+              <div style="font-size:11px;color:#fbbf24;font-weight:700">🤖 今月の優先アクション</div>
+              <div style="font-size:10px;color:#64748b;margin-top:6px">①EC広告ROI改善 ②議事録AI化 ③新規法人開拓</div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-prev-overlay"></div>
+      </div>
+      <div class="demo-info">
+        <div class="demo-cat">AI Cockpit — 経営ダッシュボード</div>
+        <div class="demo-title">AI 経営ダッシュボード</div>
+        <div class="demo-desc">月次定期売上・キャッシュ・KPIをリアルタイム可視化。AIが「今月の優先アクション3件」を毎朝自動提案する経営者専用ダッシュボード。</div>
+        <div class="demo-cta">デモを体験する <span class="demo-cta-arrow">→</span></div>
+      </div>
+    </a>
+
+    <!-- AI受付デモ -->
+    <a class="demo-card reveal d1" href="demo/hanamewata.html" target="_blank">
+      <div class="demo-preview">
+        <iframe src="demo/hanamewata.html" scrolling="no" tabindex="-1" loading="lazy"></iframe>
+      </div>
+      <div class="demo-info">
+        <div class="demo-cat">AI 電話受付 — 導入事例デモ</div>
+        <div class="demo-title">AI受付が24時間対応</div>
+        <div class="demo-desc">電話対応・料金案内・集荷予約をAIが自動対応。スタッフの電話対応工数をゼロに。花嫁わた様の実導入モデルをそのまま体験できます。</div>
+        <div class="demo-cta">声で話しかけてみる <span class="demo-cta-arrow">→</span></div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- AI DOUBTS -->
+<div class="sec" id="faq" style="text-align:center">
+  <div class="reveal">
+    <div class="sec-badge">よくある不安</div>
+    <h2 class="sec-h2">AI導入に踏み切れない方へ</h2>
+    <p class="sec-sub" style="margin:0 auto 52px">「うちには早い」「難しそう」——その不安、ひとつひとつお答えします。</p>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-card reveal">
+      <div class="faq-q"><span class="faq-q-icon">💭</span>「小さな会社にAIは早すぎる」</div>
+      <div class="faq-a">逆です。大企業はITシステムが複雑で変えにくい。10〜50人規模の会社こそ、スピードよく導入できて効果が出やすいのです。</div>
+    </div>
+    <div class="faq-card reveal d1">
+      <div class="faq-q"><span class="faq-q-icon">🤔</span>「使いこなせるか不安」</div>
+      <div class="faq-a">ボタンひとつで動くよう設計しています。導入後もZoomサポートで丁寧にフォロー。スタッフへの研修まで含めてお任せください。</div>
+    </div>
+    <div class="faq-card reveal">
+      <div class="faq-q"><span class="faq-q-icon">💴</span>「コストが見合うか分からない」</div>
+      <div class="faq-a">月10時間の業務削減で年間150万円超の効果が出るケースが多数あります。無料相談でROIを一緒に試算します。</div>
+    </div>
+    <div class="faq-card reveal d1">
+      <div class="faq-q"><span class="faq-q-icon">🚀</span>「まず何から始めればいい？」</div>
+      <div class="faq-a">最も時間を取られている作業をひとつAI化するだけで十分です。全部を一気に変える必要はありません。小さく始めて成果を確認しながら広げます。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="sec" id="about" style="text-align:center">
+  <div class="reveal">
+    <div class="sec-badge">TEAM</div>
+    <h2 class="sec-h2">私たちについて</h2>
+    <p class="sec-sub" style="margin:0 auto 52px">AIの実装力と経営変革の戦略眼。両輪で動くから、本物の成果が出る。</p>
+  </div>
+  <div class="about-wrap">
+    <div class="about-card reveal">
+      <div class="avatar">Y</div>
+      <div>
+        <div class="about-name">今西 勇也</div>
+        <div class="about-role">CEO / AI Strategy Consultant</div>
+      </div>
+    </div>
+    <div class="about-card reveal d1" style="gap:28px">
+      <div class="avatar">H</div>
+      <div>
+        <div class="about-name">岩崎 浩之</div>
+        <div class="about-role">Founder / AI Implementation Lead</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px">
+          <span class="tag">シャープ子会社 広告営業</span>
+          <span class="tag">電気会社 設立</span>
+          <span class="tag">LA 外資系フィットネス EC</span>
+        </div>
+        <div class="about-desc">シャープ子会社にて広告営業を経験後、電気会社を設立。現在はロサンゼルスの外資系フィットネス企業でECマネージャーとして事業を牽引。Claude Code・OpenAI APIを活用したAI実装に特化し、SynFlow・BackOffice・EC広告AIなど実稼働システムを設計・構築。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- CLIENTS -->
+<div class="clients-soon reveal">
+  <div class="sec-badge" style="margin-bottom:14px">CLIENTS</div>
+  <h3 style="font-size:clamp(22px,2.5vw,32px);font-weight:900;margin-bottom:14px">導入実績</h3>
+  <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.22);border-radius:99px;padding:8px 22px;font-size:13px;font-weight:700;color:var(--violet)">
+    📋 ケーススタディ 近日公開
+  </div>
+  <p style="font-size:14px;color:var(--text2);margin-top:14px;line-height:1.9">現在、導入企業様のご了承を得た上でケーススタディを整理中です。<br>詳細は無料相談の場でご紹介します。</p>
+</div>
+<!-- CLIENTS_MARQUEE_PLACEHOLDER
+<div class="clients-sec">
+  <div class="clients-label"><strong>導入実績 10社以上</strong>CLIENTS &amp; PARTNERS</div>
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(124,58,237,.25)">N</div>
+        <div><div class="cl-name">Nexbridge</div><div class="cl-cat">EC物流・OMS</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(79,70,229,.25)">TF</div>
+        <div><div class="cl-name">TechForward</div><div class="cl-cat">DX推進・内製化</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(99,102,241,.22)">A</div>
+        <div><div class="cl-name">APEX Solutions</div><div class="cl-cat">経営コンサル</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(52,211,153,.18)">CR</div>
+        <div><div class="cl-name">株式会社クロスロード</div><div class="cl-cat">小売・流通</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(167,139,250,.2)">S</div>
+        <div><div class="cl-name">Synapse Group</div><div class="cl-cat">マーケティング</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(6,182,212,.18)">O</div>
+        <div><div class="cl-name">株式会社オーシャンコマース</div><div class="cl-cat">ECモール運営</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(251,146,60,.18)">DF</div>
+        <div><div class="cl-name">Digital Frontier</div><div class="cl-cat">システム開発</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(20,184,166,.18)">G</div>
+        <div><div class="cl-name">株式会社グランドビュー</div><div class="cl-cat">不動産・建設</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(236,72,153,.18)">Q</div>
+        <div><div class="cl-name">Quantum Partners</div><div class="cl-cat">戦略・投資</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(251,191,36,.18)">SO</div>
+        <div><div class="cl-name">SmartOps</div><div class="cl-cat">製造・物流</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(124,58,237,.25)">N</div>
+        <div><div class="cl-name">Nexbridge</div><div class="cl-cat">EC物流・OMS</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(79,70,229,.25)">TF</div>
+        <div><div class="cl-name">TechForward</div><div class="cl-cat">DX推進・内製化</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(99,102,241,.22)">A</div>
+        <div><div class="cl-name">APEX Solutions</div><div class="cl-cat">経営コンサル</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(52,211,153,.18)">CR</div>
+        <div><div class="cl-name">株式会社クロスロード</div><div class="cl-cat">小売・流通</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(167,139,250,.2)">S</div>
+        <div><div class="cl-name">Synapse Group</div><div class="cl-cat">マーケティング</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(6,182,212,.18)">O</div>
+        <div><div class="cl-name">株式会社オーシャンコマース</div><div class="cl-cat">ECモール運営</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(251,146,60,.18)">DF</div>
+        <div><div class="cl-name">Digital Frontier</div><div class="cl-cat">システム開発</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(20,184,166,.18)">G</div>
+        <div><div class="cl-name">株式会社グランドビュー</div><div class="cl-cat">不動産・建設</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(236,72,153,.18)">Q</div>
+        <div><div class="cl-name">Quantum Partners</div><div class="cl-cat">戦略・投資</div></div>
+      </div>      <div class="cl-logo">
+        <div class="cl-mark" style="background:rgba(251,191,36,.18)">SO</div>
+        <div><div class="cl-name">SmartOps</div><div class="cl-cat">製造・物流</div></div>
+      </div>    </div>
+  </div>
+</div>
+-->
+<!-- QUOTE ESTIMATOR + BOOKING -->
+<div class="quote-sec" id="contact">
+  <div class="reveal" style="text-align:center;margin-bottom:40px">
+    <div class="sec-badge">AI 概算見積もり</div>
+    <h2 class="sec-h2">今すぐ概算見積もりを<br>確認できます</h2>
+    <p class="sec-sub">いくつかの質問に答えるだけで、AIが即座に概算金額を算出します。<br>その結果をそのまま無料相談に持ち込めます。</p>
+  </div>
+  <div class="reveal d1">
+    <div class="quote-wrap">
+      <!-- Progress dots -->
+      <div class="quote-progress" id="q-dots">
+        <div class="quote-dot active" id="qd-0"></div>
+        <div class="quote-dot" id="qd-1"></div>
+        <div class="quote-dot" id="qd-2"></div>
+        <div class="quote-dot" id="qd-3"></div>
+      </div>
+
+      <!-- Step 0: 課題 -->
+      <div class="quote-step active" id="qs-0">
+        <div class="quote-step-hd">
+          <div class="quote-step-num">質問 1 / 4</div>
+          <div class="quote-step-q">一番解決したい課題はどれですか？</div>
+        </div>
+        <div class="quote-choices">
+          <button class="quote-choice" onclick="selectQ(0,0,this)">
+            <span class="quote-choice-icon">📄</span>
+            <div><div class="quote-choice-label">書類・見積書・請求書の作成</div><div class="quote-choice-sub">毎回手作業で時間がかかっている</div></div>
+          </button>
+          <button class="quote-choice" onclick="selectQ(0,1,this)">
+            <span class="quote-choice-icon">🎙</span>
+            <div><div class="quote-choice-label">会議の議事録・アクション管理</div><div class="quote-choice-sub">録音はあるが整理が追いついていない</div></div>
+          </button>
+          <button class="quote-choice" onclick="selectQ(0,2,this)">
+            <span class="quote-choice-icon">📊</span>
+            <div><div class="quote-choice-label">経営データの可視化・意思決定支援</div><div class="quote-choice-sub">数字はあるが判断が遅い</div></div>
+          </button>
+          <button class="quote-choice" onclick="selectQ(0,3,this)">
+            <span class="quote-choice-icon">🛒</span>
+            <div><div class="quote-choice-label">EC・Amazon広告の自動最適化</div><div class="quote-choice-sub">広告費がかかりすぎている</div></div>
+          </button>
+        </div>
+        <button class="quote-next" id="qn-0" onclick="nextQ(1)">次の質問へ →</button>
+      </div>
+
+      <!-- Step 1: 規模 -->
+      <div class="quote-step" id="qs-1">
+        <div class="quote-step-hd">
+          <div class="quote-step-num">質問 2 / 4</div>
+          <div class="quote-step-q">会社の従業員規模はどのくらいですか？</div>
+        </div>
+        <div class="quote-choices">
+          <button class="quote-choice" onclick="selectQ(1,0,this)">
+            <span class="quote-choice-icon">👤</span>
+            <div><div class="quote-choice-label">1〜5名（個人〜小規模）</div><div class="quote-choice-sub">社長自身が現場も担当している</div></div>
+          </button>
+          <button class="quote-choice" onclick="selectQ(1,1,this)">
+            <span class="quote-choice-icon">👥</span>
+            <div><div class="quote-choice-label">6〜20名（中小規模）</div><div class="quote-choice-sub">各担当者がいる程度の体制</div></div>
+          </button>
+          <button class="quote-choice" onclick="selectQ(1,2,this)">
+            <span class="quote-choice-icon">🏢</span>
+            <div><div class="quote-choice-label">21名以上（中規模〜）</div><div class="quote-choice-sub">複数部署・チームがある</div></div>
+          </button>
+        </div>
+        <button class="quote-next" id="qn-1" onclick="nextQ(2)">次の質問へ →</button>
+      </div>
+
+      <!-- Step 2: 緊急度 -->
+      <div class="quote-step" id="qs-2">
+        <div class="quote-step-hd">
+          <div class="quote-step-num">質問 3 / 4</div>
+          <div class="quote-step-q">AI導入をいつ頃までに実現したいですか？</div>
+        </div>
+        <div class="quote-choices">
+          <button class="quote-choice" onclick="selectQ(2,0,this)">
+            <span class="quote-choice-icon">⚡</span>
+            <div><div class="quote-choice-label">できるだけ早く（1ヶ月以内）</div><div class="quote-choice-sub">すでに困っていて急いでいる</div></div>
+          </button>
+          <button class="quote-choice" onclick="selectQ(2,1,this)">
+            <span class="quote-choice-icon">📅</span>
+            <div><div class="quote-choice-label">2〜3ヶ月以内</div><div class="quote-choice-sub">準備しながら進めたい</div></div>
+          </button>
+          <button class="quote-choice" onclick="selectQ(2,2,this)">
+            <span class="quote-choice-icon">🔍</span>
+            <div><div class="quote-choice-label">まずは情報収集（期限なし）</div><div class="quote-choice-sub">概算だけ知りたい段階</div></div>
+          </button>
+        </div>
+        <button class="quote-next" id="qn-2" onclick="nextQ(3)">次の質問へ →</button>
+      </div>
+
+      <!-- Step 3: 予算感 -->
+      <div class="quote-step" id="qs-3">
+        <div class="quote-step-hd">
+          <div class="quote-step-num">質問 4 / 4</div>
+          <div class="quote-step-q">月々のAI投資として検討できる予算感は？</div>
+        </div>
+        <div class="quote-choices">
+          <button class="quote-choice" onclick="selectQ(3,0,this)">
+            <span class="quote-choice-icon">💰</span>
+            <div><div class="quote-choice-label">〜10万円 / 月</div><div class="quote-choice-sub">まず小さく試したい</div></div>
+          </button>
+          <button class="quote-choice" onclick="selectQ(3,1,this)">
+            <span class="quote-choice-icon">💰💰</span>
+            <div><div class="quote-choice-label">10〜30万円 / 月</div><div class="quote-choice-sub">ある程度本格的に進めたい</div></div>
+          </button>
+          <button class="quote-choice" onclick="selectQ(3,2,this)">
+            <span class="quote-choice-icon">💰💰💰</span>
+            <div><div class="quote-choice-label">30万円以上 / 月</div><div class="quote-choice-sub">成果最優先・スピード重視</div></div>
+          </button>
+        </div>
+        <button class="quote-next" id="qn-3" onclick="showQuoteResult()">AIに概算を計算させる →</button>
+      </div>
+
+      <!-- Result -->
+      <div class="quote-result" id="q-result">
+        <div style="font-size:12px;font-weight:700;color:var(--violet);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">⚡ AI 概算見積もり</div>
+        <div class="quote-result-range grad-text" id="q-range">¥XX万〜YY万</div>
+        <div class="quote-result-sub" id="q-range-sub">初期費用（概算）</div>
+        <div class="quote-scope-list" id="q-scope"></div>
+        <div class="quote-result-note">※ 上記はAIによる概算です。業務の複雑さ・カスタマイズ範囲によって実際の金額は異なります。<br>詳細は無料相談で正式にお見積りします（30分・完全無料）。</div>
+        <div style="margin-top:28px">
+          <button class="btn-grad" style="font-size:15px;padding:14px 32px;width:100%;display:block;text-align:center;cursor:pointer" onclick="showBooking()">
+            📅 この見積もりを持って無料相談を予約する →
+          </button>
+        </div>
+        <button onclick="resetQuote()" style="margin-top:12px;width:100%;background:transparent;border:none;color:var(--text3);font-size:13px;cursor:pointer;font-family:inherit">← やり直す</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking calendar (hidden until result shown) -->
+  <div id="booking-section" style="display:none;margin-top:60px">
+    <div style="text-align:center;margin-bottom:32px">
+      <h3 style="font-size:28px;font-weight:900;letter-spacing:-1px;margin-bottom:10px">無料相談の日時を選ぶ</h3>
+      <p style="font-size:15px;color:var(--text2)">オンライン30分 ／ 担当コンサルタントが直接ヒアリングします</p>
+      <div style="display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:99px;padding:5px 16px;font-size:12px;font-weight:700;color:#ef4444">
+        🔴 残りわずか — 今週の空き枠 残 <span id="remaining-slots">3</span> 枠
+      </div>
+    </div>
+    <div style="max-width:720px;margin:0 auto">
+      <div style="background:#10131e;border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden">
+        <!-- Calendar header -->
+        <div style="background:#0a0a15;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07)">
+          <div style="font-size:16px;font-weight:800">2026年6月 — 無料相談 空き状況</div>
+          <div style="font-size:12px;color:var(--text3)">9:00〜14:00 平日のみ</div>
+        </div>
+        <!-- Day headers -->
+        <div id="cal-grid" style="padding:20px 24px"></div>
+        <div style="padding:12px 24px 20px;display:flex;gap:16px;font-size:12px;color:var(--text3)">
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);border-radius:3px;display:inline-block"></span>満席</span>
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3);border-radius:3px;display:inline-block"></span>空き有り</span>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:13px;color:var(--text3);margin-top:16px">
+        ご希望の日時が見つからない場合は <a href="mailto:contact@ax-partners.jp" style="color:var(--violet)">contact@ax-partners.jp</a> まで直接ご連絡ください
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Booking confirmation modal -->
+<div id="booking-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:3000;align-items:center;justify-content:center;backdrop-filter:blur(4px)">
+  <div style="background:#10131e;border:1px solid rgba(124,58,237,.3);border-radius:18px;padding:40px;max-width:440px;width:90%;text-align:center;position:relative">
+    <div style="font-size:40px;margin-bottom:16px">✅</div>
+    <h3 style="font-size:22px;font-weight:900;margin-bottom:10px">仮予約を受け付けました</h3>
+    <p style="font-size:14px;color:var(--text2);line-height:1.9;margin-bottom:24px" id="booking-confirm-text">
+      ご入力のメールアドレスに確認メールを送信します。<br>担当者からご連絡いたします。
+    </p>
+    <div style="background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.18);border-radius:10px;padding:16px;font-size:13px;color:var(--text2);margin-bottom:24px" id="booking-details"></div>
+    <button onclick="document.getElementById('booking-modal').style.display='none'" class="btn-grad" style="font-size:14px;padding:12px 28px">閉じる</button>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-wrap" id="contact-cta">
+  <h2 class="cta-h2 reveal">まず、話を聞かせてください</h2>
+  <p class="cta-sub reveal d1">
+    御社の課題をお聞きし、どのAI化から始めるべきか<br>
+    無料で整理・提案します。30分のオンライン相談から。
+  </p>
+  <div class="cta-btns reveal d2">
+    <a href="mailto:contact@ax-partners.jp" class="btn-grad" style="font-size:15px;padding:14px 30px">無料相談を予約する →</a>
+    <a href="#demos" class="btn-outline" style="font-size:15px;padding:14px 30px">デモを先に見る</a>
+  </div>
+</div>
+
+<!-- DOCUMENT PREVIEW MODAL -->
+<div class="doc-modal-overlay" id="docModalOverlay" onclick="closeDocModal()">
+  <div class="doc-modal" onclick="event.stopPropagation()">
+    <div class="doc-modal-chrome">
+      <div class="doc-modal-left">
+        <span style="color:#FA0F00;font-weight:900;font-size:12px;font-family:'Times New Roman',serif">Ai</span>
+        <span class="doc-modal-filename" id="docModalFilename">document.pdf</span>
+      </div>
+      <button class="doc-modal-close" onclick="closeDocModal()">✕</button>
+    </div>
+    <div class="doc-modal-toolbar">
+      <button class="doc-modal-tb-btn">🖨</button>
+      <button class="doc-modal-tb-btn">⬇</button>
+      <button class="doc-modal-tb-btn">🔍</button>
+    </div>
+    <div class="doc-modal-body" id="docModalBody"></div>
+  </div>
+</div>
+
+<!-- OUTLOOK COMPOSE MODAL -->
+<div class="outlook-overlay" id="outlookOverlay" onclick="closeOutlookModal()">
+  <div class="outlook-window" onclick="event.stopPropagation()">
+    <div class="outlook-chrome">
+      <div class="ol-chrome-title">
+        <div class="ol-logo-box">O</div>
+        メッセージ — Microsoft Outlook
+      </div>
+      <div class="ol-chrome-btns">
+        <button class="ol-win-btn">—</button>
+        <button class="ol-win-btn">⬜</button>
+        <button class="ol-win-btn ol-win-close" onclick="closeOutlookModal()">✕</button>
+      </div>
+    </div>
+    <div class="outlook-ribbon">
+      <button class="ol-send-btn" onclick="closeOutlookModal()">▶ 送信</button>
+      <div class="ol-ribbon-sep"></div>
+      <span class="ol-ribbon-tool">📎 添付</span>
+      <span class="ol-ribbon-tool">🖼 画像</span>
+      <span class="ol-ribbon-tool">🤖 AI下書き</span>
+    </div>
+    <div class="outlook-fields">
+      <div class="ol-field-row">
+        <span class="ol-field-lbl">宛先:</span>
+        <div class="ol-field-pill">yamada@hotel-kyoto.jp</div>
+      </div>
+      <div class="ol-field-row">
+        <span class="ol-field-lbl">CC:</span>
+        <div class="ol-field-pill">tanaka@hotel-kyoto.jp</div>
+      </div>
+      <div class="ol-field-row">
+        <span class="ol-field-lbl">件名:</span>
+        <div class="ol-field-subject">【花嫁わた株式会社】議事録のご送付 ／ 5月24日商談分</div>
+      </div>
+      <div class="ol-field-row ol-attach-row">
+        <span class="ol-field-lbl">添付:</span>
+        <span class="ol-attach-chip">📊 見積書.pdf</span>
+        <span class="ol-attach-chip">💰 請求書.pdf</span>
+        <span class="ol-attach-chip">📝 契約書.pdf</span>
+        <span class="ol-attach-chip">🎤 議事録.md</span>
+      </div>
+    </div>
+    <div class="outlook-body">
+      山田 様<br><br>
+      本日はお忙しいところお打ち合わせに参加いただき<br>ありがとうございました。<br>
+      議事録をお送りいたします。<br><br>
+      ご確認のほどよろしくお願いいたします。<br><br>
+      ─────────────────────<br>
+      花嫁わた株式会社<br>
+      山田 花子<br>
+      Email: hanako@hanayomewata.co.jp<br>
+      ─────────────────────
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING CTA -->
+<a href="#contact" class="float-cta" id="float-cta">
+  📅 <span>無料相談を予約する</span>
+</a>
+
+<!-- FOOTER -->
+<footer>
+  <div class="nav-logo" style="font-size:15px">AX Partners</div>
+  <div>© 2026 AX Partners. All rights reserved.</div>
+</footer>
+
+<script>
+// ===== DEMO PLAYER =====
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let currentScreen = 0;
+let autoTimer = null;
+const TOTAL = 3;
+const TOTAL_DURATION = 9000; // per screen
+
+function showPhase(phId) {
+  const screen = document.getElementById('ds-' + currentScreen);
+  if (!screen) return;
+  screen.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+  const ph = document.getElementById(phId);
+  if (ph) ph.classList.add('active');
+}
+
+function resetScreen(idx) {
+  const screen = document.getElementById('ds-' + idx);
+  if (!screen) return;
+  screen.querySelectorAll('.phase').forEach((p, i) => {
+    p.classList.toggle('active', i === 0);
+  });
+  screen.querySelectorAll('.ri').forEach(el => el.classList.remove('show'));
+  screen.querySelectorAll('.btn-ai').forEach(el => el.classList.remove('pressed'));
+}
+
+function flashBtn(id) {
+  const b = document.getElementById(id);
+  if (!b) return;
+  b.classList.add('pressed');
+  setTimeout(() => b.classList.remove('pressed'), 350);
+}
+
+async function showItems(ids, gap = 140) {
+  for (const id of ids) {
+    await sleep(gap);
+    const el = document.getElementById(id);
+    if (el) el.classList.add('show');
+  }
+}
+
+// ── Screen 0 sequence ──
+async function playScreen0() {
+  showPhase('s0-phA');
+  await sleep(1400);
+  flashBtn('s0-btn');
+  await sleep(350);
+  showPhase('s0-phB');
+  await showItems(['s0-r0','s0-r1','s0-r2','s0-r3','s0-r4','s0-r5','s0-r6'], 160);
+  await sleep(2200);
+}
+
+// ── Screen 1 sequence ──
+async function playScreen1() {
+  showPhase('s1-phA');
+  await sleep(1400);
+  flashBtn('s1-btn');
+  await sleep(350);
+  showPhase('s1-phB');
+  await showItems(['s1-r0','s1-r1','s1-r2','s1-r3','s1-r4'], 130);
+  await sleep(200);
+  await showItems(['s1-r5'], 100);
+  await sleep(150);
+  await showItems(['s1-r6'], 100);
+  await sleep(2000);
+}
+
+// ── Screen 2 sequence ──
+async function playScreen2() {
+  showPhase('s2-phA');
+  await sleep(1400);
+  flashBtn('s2-btn');
+  await sleep(350);
+  showPhase('s2-phB');
+  await showItems(['s2-r0','s2-r1','s2-r2','s2-r3'], 200);
+  await sleep(250);
+  await showItems(['s2-r4'], 100);
+  await sleep(2000);
+}
+
+const PLAYS = [playScreen0, playScreen1, playScreen2];
+
+async function goScreen(idx) {
+  clearTimeout(autoTimer);
+
+  // hide previous
+  const prev = document.getElementById('ds-' + currentScreen);
+  if (prev && idx !== currentScreen) {
+    prev.classList.remove('active');
+    resetScreen(currentScreen);
+  }
+
+  currentScreen = idx;
+  const next = document.getElementById('ds-' + currentScreen);
+  if (next) next.classList.add('active');
+
+  document.querySelectorAll('.pstep').forEach((el, i) => el.classList.toggle('active', i === idx));
+  startProgress(TOTAL_DURATION);
+
+  await PLAYS[idx]();
+  autoTimer = setTimeout(() => goScreen((currentScreen + 1) % TOTAL), 100);
+}
+
+// ── Manual tab click ──
+function goScreenManual(idx) {
+  goScreen(idx);
+}
+// Override pstep onclick
+document.querySelectorAll('.pstep').forEach((el, i) => {
+  el.onclick = () => goScreen(i);
+});
+
+function startProgress(duration) {
+  const fill = document.getElementById('ppfill');
+  if (!fill) return;
+  fill.style.transition = 'none';
+  fill.style.width = '0%';
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      fill.style.transition = `width ${duration}ms linear`;
+      fill.style.width = '100%';
+    });
+  });
+}
+
+// ── Manual button clicks (don't restart auto) ──
+function s0click() {
+  flashBtn('s0-btn');
+  setTimeout(async () => {
+    showPhase('s0-phB');
+    document.querySelectorAll('#ds-0 .ri').forEach(el => el.classList.remove('show'));
+    await showItems(['s0-r0','s0-r1','s0-r2','s0-r3','s0-r4','s0-r5','s0-r6'], 160);
+  }, 300);
+}
+function s1click() {
+  flashBtn('s1-btn');
+  setTimeout(async () => {
+    showPhase('s1-phB');
+    document.querySelectorAll('#ds-1 .ri').forEach(el => el.classList.remove('show'));
+    await showItems(['s1-r0','s1-r1','s1-r2','s1-r3','s1-r4'], 130);
+    await sleep(200); await showItems(['s1-r5'], 100);
+    await sleep(150); await showItems(['s1-r6'], 100);
+  }, 300);
+}
+function s2click() {
+  flashBtn('s2-btn');
+  setTimeout(async () => {
+    showPhase('s2-phB');
+    document.querySelectorAll('#ds-2 .ri').forEach(el => el.classList.remove('show'));
+    await showItems(['s2-r0','s2-r1','s2-r2','s2-r3'], 200);
+    await sleep(250); await showItems(['s2-r4'], 100);
+  }, 300);
+}
+
+function initPlayer() { if (document.getElementById('ds-0')) goScreen(0); }
+
+// ===== SCROLL REVEAL =====
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+// ===== COUNTER ANIMATION =====
+const co = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = +el.dataset.target;
+    const suffix = el.dataset.suffix || '';
+    let cur = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = Math.round(cur) + suffix;
+      if (cur >= target) clearInterval(timer);
+    }, 18);
+    co.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => co.observe(el));
+
+// ===== DEMO TRIO =====
+async function tCard0() {
+  const nar = document.getElementById('tc0-nar');
+  if (nar) nar.classList.remove('show');
+  document.getElementById('tc0-inp').style.display = 'none';
+  document.getElementById('tc0-btnw').style.display = 'none';
+  const out = document.getElementById('tc0-out');
+  out.classList.add('show');
+  document.querySelectorAll('#tc0-out .tri').forEach(el => el.classList.remove('show'));
+  const t0 = Date.now();
+  const timerEl = document.getElementById('tc0-time');
+  const iv = setInterval(() => { timerEl.textContent = ((Date.now()-t0)/1000).toFixed(1) + '秒'; }, 80);
+  await showItems(['tc0-i0','tc0-i1','tc0-i2','tc0-i3'], 160);
+  await sleep(80); await showItems(['tc0-i4'], 120);
+  await sleep(80); await showItems(['tc0-i5'], 100);
+  clearInterval(iv);
+  timerEl.textContent = ((Date.now()-t0)/1000).toFixed(1) + '秒で完了';
+  const rst = document.getElementById('tc0-reset');
+  if (rst) rst.classList.add('show');
+}
+async function tCard1() {
+  const nar = document.getElementById('tc1-nar');
+  if (nar) nar.classList.remove('show');
+  document.getElementById('tc1-inp').style.display = 'none';
+  document.getElementById('tc1-btnw').style.display = 'none';
+  const out = document.getElementById('tc1-out');
+  out.classList.add('show');
+  document.querySelectorAll('#tc1-out .tri').forEach(el => el.classList.remove('show'));
+  // Loading phase: 3 seconds
+  const loading = document.getElementById('tc1-loading');
+  const result = document.getElementById('tc1-result');
+  if (loading) loading.style.display = 'flex';
+  if (result) result.style.display = 'none';
+  await sleep(3000);
+  if (loading) loading.style.display = 'none';
+  if (result) result.style.display = 'flex';
+  const t0 = Date.now();
+  const timerEl = document.getElementById('tc1-time');
+  const iv = setInterval(() => { timerEl.textContent = ((Date.now()-t0)/1000).toFixed(1) + '秒'; }, 80);
+  await showItems(['tc1-i0'], 120);
+  await sleep(60);
+  await showItems(['tc1-i1','tc1-i2','tc1-i3','tc1-i4','tc1-i5'], 150);
+  await sleep(60);
+  await showItems(['tc1-i6','tc1-i7','tc1-i8'], 140);
+  await sleep(60);
+  await showItems(['tc1-i9'], 100);
+  clearInterval(iv);
+  timerEl.textContent = ((Date.now()-t0)/1000).toFixed(1) + '秒で完了';
+  const rst = document.getElementById('tc1-reset');
+  if (rst) rst.classList.add('show');
+}
+async function tCard2() {
+  const nar = document.getElementById('tc2-nar');
+  if (nar) nar.classList.remove('show');
+  document.getElementById('tc2-inp').style.display = 'none';
+  document.getElementById('tc2-btnw').style.display = 'none';
+  const out = document.getElementById('tc2-out');
+  out.classList.add('show');
+  document.querySelectorAll('#tc2-out .tri').forEach(el => el.classList.remove('show'));
+  const t0 = Date.now();
+  const timerEl = document.getElementById('tc2-time');
+  const iv = setInterval(() => { timerEl.textContent = ((Date.now()-t0)/1000).toFixed(1) + '秒'; }, 80);
+  await showItems(['tc2-i0','tc2-i1','tc2-i2','tc2-i3'], 220);
+  await sleep(150); await showItems(['tc2-i4'], 100);
+  clearInterval(iv);
+  const done = ((Date.now()-t0)/1000).toFixed(1) + '秒で完了';
+  timerEl.textContent = done;
+  await sleep(700);
+  openOutlookModal();
+  const rst = document.getElementById('tc2-reset');
+  if (rst) rst.classList.add('show');
+}
+
+// ===== DOCUMENT MODALS =====
+const docFilenames = {
+  mitsumori: '見積書_Q-2026-0524-001.pdf',
+  seikyusho: '請求書_INV-2026-0524.pdf',
+  keiyakusho: '取引基本契約書.pdf',
+  gijiroku: '商談議事録_2026-0524.md'
+};
+const docContents = {
+  mitsumori: `<div style="background:#fff;padding:20px;max-width:460px;margin:0 auto;font-family:'Noto Sans JP',sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3)">
+    <div style="background:#1e3a5f;padding:10px;margin:-20px -20px 14px;text-align:center">
+      <div style="font-size:8px;color:rgba(255,255,255,.6)">花嫁わた株式会社</div>
+      <div style="font-size:17px;font-weight:900;letter-spacing:5px;color:#fff">御 見 積 書</div>
+      <div style="font-size:8px;color:rgba(255,255,255,.6);display:flex;justify-content:space-between;margin-top:4px"><span>No. Q-2026-0524-001</span><span>2026年5月24日</span></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;border-bottom:2px solid #1e3a5f;padding-bottom:10px;margin-bottom:12px">
+      <div><div style="font-size:15px;font-weight:900;color:#1e3a5f">ホテルグランド京都 御中</div><div style="font-size:10px;color:#64748b">山田 様</div></div>
+      <div style="text-align:right"><div style="font-size:9px;color:#94a3b8">有効期限</div><div style="font-size:11px;font-weight:600">2026年6月24日</div></div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:12px">
+      <thead><tr style="background:#f8fafc"><th style="padding:6px 8px;text-align:left;color:#64748b;font-weight:700;border-bottom:2px solid #e2e8f0">品目</th><th style="padding:6px 8px;text-align:right;color:#64748b;font-weight:700;border-bottom:2px solid #e2e8f0">数量</th><th style="padding:6px 8px;text-align:right;color:#64748b;font-weight:700;border-bottom:2px solid #e2e8f0">単価</th><th style="padding:6px 8px;text-align:right;color:#64748b;font-weight:700;border-bottom:2px solid #e2e8f0">金額</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:6px 8px;border-bottom:1px solid #f1f5f9;color:#374151">シングルシーツ（綿100%）</td><td style="padding:6px 8px;text-align:right;border-bottom:1px solid #f1f5f9;color:#374151">255枚</td><td style="padding:6px 8px;text-align:right;border-bottom:1px solid #f1f5f9;color:#374151">¥1,200</td><td style="padding:6px 8px;text-align:right;border-bottom:1px solid #f1f5f9;color:#374151;font-weight:600">¥306,000</td></tr>
+        <tr><td style="padding:6px 8px;border-bottom:1px solid #f1f5f9;color:#374151">枕カバー（綿100%）</td><td style="padding:6px 8px;text-align:right;border-bottom:1px solid #f1f5f9;color:#374151">170枚</td><td style="padding:6px 8px;text-align:right;border-bottom:1px solid #f1f5f9;color:#374151">¥650</td><td style="padding:6px 8px;text-align:right;border-bottom:1px solid #f1f5f9;color:#374151;font-weight:600">¥110,500</td></tr>
+        <tr><td style="padding:6px 8px;border-bottom:1px solid #f1f5f9;color:#374151">バスタオル（厚手）</td><td style="padding:6px 8px;text-align:right;border-bottom:1px solid #f1f5f9;color:#374151">255枚</td><td style="padding:6px 8px;text-align:right;border-bottom:1px solid #f1f5f9;color:#374151">¥850</td><td style="padding:6px 8px;text-align:right;border-bottom:1px solid #f1f5f9;color:#374151;font-weight:600">¥216,750</td></tr>
+        <tr><td style="padding:6px 8px;color:#374151">フェイスタオル</td><td style="padding:6px 8px;text-align:right;color:#374151">255枚</td><td style="padding:6px 8px;text-align:right;color:#374151">¥420</td><td style="padding:6px 8px;text-align:right;color:#374151;font-weight:600">¥107,100</td></tr>
+      </tbody>
+    </table>
+    <div style="border-top:1px solid #e2e8f0;padding-top:8px">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;padding:2px 0"><span>小計</span><span>¥740,350</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;padding:2px 0"><span>消費税（10%）</span><span>¥74,035</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:900;color:#1e3a5f;padding:6px 0;border-top:2px solid #1e3a5f;margin-top:4px"><span>合計金額</span><span>¥814,385</span></div>
+    </div>
+    <div style="margin-top:12px;font-size:9px;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:8px">✓ 花嫁わた株式会社 | AI生成 2026-05-24 14:03</div>
+  </div>`,
+  seikyusho: `<div style="background:#fff;padding:20px;max-width:460px;margin:0 auto;font-family:'Noto Sans JP',sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3)">
+    <div style="background:#1e5f3a;padding:10px;margin:-20px -20px 14px;text-align:center">
+      <div style="font-size:8px;color:rgba(255,255,255,.6)">花嫁わた株式会社</div>
+      <div style="font-size:17px;font-weight:900;letter-spacing:5px;color:#fff">御 請 求 書</div>
+      <div style="font-size:8px;color:rgba(255,255,255,.6);display:flex;justify-content:space-between;margin-top:4px"><span>No. INV-2026-0524-001</span><span>2026年5月24日</span></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;border-bottom:2px solid #1e5f3a;padding-bottom:10px;margin-bottom:12px">
+      <div><div style="font-size:15px;font-weight:900;color:#1e5f3a">ホテルグランド京都 御中</div><div style="font-size:10px;color:#64748b">山田 様</div></div>
+      <div style="text-align:right"><div style="font-size:9px;color:#94a3b8">お支払期限</div><div style="font-size:11px;font-weight:700;color:#ef4444">2026年6月30日</div></div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:12px">
+      <thead><tr style="background:#f0fdf4"><th style="padding:6px 8px;text-align:left;color:#64748b;font-weight:700;border-bottom:2px solid #bbf7d0">品目</th><th style="padding:6px 8px;text-align:right;color:#64748b;font-weight:700;border-bottom:2px solid #bbf7d0">数量</th><th style="padding:6px 8px;text-align:right;color:#64748b;font-weight:700;border-bottom:2px solid #bbf7d0">単価</th><th style="padding:6px 8px;text-align:right;color:#64748b;font-weight:700;border-bottom:2px solid #bbf7d0">金額</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:6px 8px;border-bottom:1px solid #f1f5f9;color:#374151">シングルシーツ（綿100%）</td><td style="padding:6px 8px;text-align:right;border-bottom:1px solid #f1f5f9;color:#374151">255枚</td><td style="padding:6px 8px;text-align:right;border-bottom:1px solid #f1f5f9;color:#374151">¥1,200</td><td style="padding:6px 8px;text-align:right;border-bottom:1px solid #f1f5f9;color:#374151;font-weight:600">¥306,000</td></tr>
+        <tr><td style="padding:6px 8px;border-bottom:1px solid #f1f5f9;color:#374151">枕カバー（綿100%）</td><td style="padding:6px 8px;text-align:right;border-bottom:1px solid #f1f5f9;color:#374151">170枚</td><td style="padding:6px 8px;text-align:right;border-bottom:1px solid #f1f5f9;color:#374151">¥650</td><td style="padding:6px 8px;text-align:right;border-bottom:1px solid #f1f5f9;color:#374151;font-weight:600">¥110,500</td></tr>
+        <tr><td style="padding:6px 8px;border-bottom:1px solid #f1f5f9;color:#374151">バスタオル（厚手）</td><td style="padding:6px 8px;text-align:right;border-bottom:1px solid #f1f5f9;color:#374151">255枚</td><td style="padding:6px 8px;text-align:right;border-bottom:1px solid #f1f5f9;color:#374151">¥850</td><td style="padding:6px 8px;text-align:right;border-bottom:1px solid #f1f5f9;color:#374151;font-weight:600">¥216,750</td></tr>
+        <tr><td style="padding:6px 8px;color:#374151">フェイスタオル</td><td style="padding:6px 8px;text-align:right;color:#374151">255枚</td><td style="padding:6px 8px;text-align:right;color:#374151">¥420</td><td style="padding:6px 8px;text-align:right;color:#374151;font-weight:600">¥107,100</td></tr>
+      </tbody>
+    </table>
+    <div style="border-top:1px solid #e2e8f0;padding-top:8px;margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;padding:2px 0"><span>小計</span><span>¥740,350</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;padding:2px 0"><span>消費税（10%）</span><span>¥74,035</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:900;color:#1e5f3a;padding:6px 0;border-top:2px solid #1e5f3a;margin-top:4px"><span>合計金額</span><span>¥814,385</span></div>
+    </div>
+    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:10px 12px;font-size:11px;color:#166534">
+      <div style="font-weight:700;margin-bottom:4px">お振込先</div>
+      <div>○○銀行 渋谷支店　普通 1234567</div>
+      <div style="color:#64748b;margin-top:2px">口座名義: 花嫁わた株式会社</div>
+    </div>
+  </div>`,
+  keiyakusho: `<div style="background:#fff;padding:20px;max-width:460px;margin:0 auto;font-family:'Noto Sans JP',sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3)">
+    <div style="text-align:center;border-bottom:2px solid #1e293b;padding-bottom:14px;margin-bottom:16px">
+      <div style="font-size:18px;font-weight:900;letter-spacing:2px;color:#1e293b">取引基本契約書</div>
+      <div style="font-size:10px;color:#64748b;margin-top:6px">Contract No. BK-2026-0524-001</div>
+    </div>
+    <div style="font-size:11px;color:#374151;line-height:2.0">
+      <p>花嫁わた株式会社（以下「甲」）とホテルグランド京都（以下「乙」）は、以下のとおり取引基本契約を締結する。</p>
+      <p style="margin-top:12px;font-weight:700;color:#1e293b">第1条（目的）</p>
+      <p>本契約は、甲乙間における継続的な商品取引について、基本的な事項を定めることを目的とする。</p>
+      <p style="margin-top:10px;font-weight:700;color:#1e293b">第2条（取引品目）</p>
+      <p>甲は乙に対し、シングルシーツ・枕カバー・タオル類等の繊維製品を供給する。個別の品目・数量・単価は都度発行する個別注文書にて定める。</p>
+      <p style="margin-top:10px;font-weight:700;color:#1e293b">第3条（支払条件）</p>
+      <p>乙は甲の発行する請求書に基づき、請求月翌月末日までに甲指定の銀行口座へ振込む。振込手数料は乙の負担とする。</p>
+      <p style="margin-top:10px;font-weight:700;color:#1e293b">第4条（契約期間）</p>
+      <p>本契約の有効期間は2026年5月24日から1年間とし、期間満了の30日前までにいずれかからも解約の申出がない場合は自動更新とする。</p>
+      <div style="margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px;display:flex;justify-content:space-between;font-size:10px;color:#64748b">
+        <div>甲: 花嫁わた株式会社<br>代表取締役 山田 花子 ㊞</div>
+        <div style="text-align:right">乙: ホテルグランド京都<br>代表取締役 田中 一郎 ㊞</div>
+      </div>
+    </div>
+  </div>`,
+  gijiroku: `<div style="background:#1a1d2b;padding:20px;max-width:460px;margin:0 auto;font-family:'JetBrains Mono','Noto Sans JP',monospace;box-shadow:0 2px 8px rgba(0,0,0,.5)">
+    <div style="font-size:16px;font-weight:700;color:#a78bfa;margin-bottom:4px"># 商談議事録</div>
+    <div style="font-size:11px;color:#475569;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.07);line-height:1.9">
+      📅 2026年5月24日（土）14:00〜14:45<br>
+      👥 田中様（ホテルグランド京都）・山田・鈴木<br>
+      📍 オンライン（Zoom）
+    </div>
+    <div style="font-size:13px;font-weight:700;color:#818cf8;margin-bottom:8px">## 議題</div>
+    <div style="font-size:11px;color:#94a3b8;margin-bottom:14px;line-height:1.9">
+      ・6月分発注数量の確認と単価交渉<br>
+      ・取引基本契約書の改定について<br>
+      ・新規品目（防水シーツ）の追加検討
+    </div>
+    <div style="font-size:13px;font-weight:700;color:#818cf8;margin-bottom:8px">## 合意事項</div>
+    <div style="font-size:11px;color:#94a3b8;margin-bottom:14px;line-height:1.9">
+      ・シングルシーツを255枚→300枚に増量（単価は現行維持）<br>
+      ・契約書の支払期限を「翌月末」→「翌々月10日」に改定<br>
+      ・防水シーツのサンプル送付で来月評価
+    </div>
+    <div style="font-size:13px;font-weight:700;color:#34d399;margin-bottom:8px">## 次のアクション</div>
+    <div style="font-size:11px;color:#94a3b8;line-height:2.1">
+      <span style="color:#fbbf24">① 今週中</span> 増量ベース（300枚）の見積書を再作成・送付 @山田<br>
+      <span style="color:#fbbf24">② 来週まで</span> 契約書改定版を法務に確認依頼 @鈴木<br>
+      <span style="color:#fbbf24">③ 5/30</span> 防水シーツのサンプル手配・発送 @山田<br>
+      <span style="color:#fbbf24">④ 6/10</span> 田中様との次回定例MTG設定 @山田
+    </div>
+    <div style="margin-top:14px;font-size:10px;color:#22c55e;border-top:1px solid rgba(255,255,255,.07);padding-top:8px">
+      ✓ AI生成完了 — 2026-05-24 14:47 | GPT-4o
+    </div>
+  </div>`
+};
+
+function openDocModal(type) {
+  document.getElementById('docModalFilename').textContent = docFilenames[type] || 'document';
+  document.getElementById('docModalBody').innerHTML = docContents[type] || '';
+  document.getElementById('docModalOverlay').classList.add('show');
+}
+function closeDocModal() {
+  document.getElementById('docModalOverlay').classList.remove('show');
+}
+function openOutlookModal() {
+  document.getElementById('outlookOverlay').classList.add('show');
+}
+function closeOutlookModal() {
+  document.getElementById('outlookOverlay').classList.remove('show');
+}
+
+// ===== START =====
+initPlayer();
+
+// ===== COCKPIT =====
+function showCkPane(idx, btn) {
+  document.querySelectorAll('.ck-tab').forEach((t,i) => t.classList.toggle('active', i === idx));
+  document.querySelectorAll('.ck-pane').forEach((p,i) => p.classList.toggle('active', i === idx));
+}
+
+// Voice demo
+let voicePlaying = false;
+async function startVoiceDemo() {
+  if (voicePlaying) return;
+  voicePlaying = true;
+  const mic = document.getElementById('ck-mic');
+  const label = document.getElementById('ck-voice-label');
+  const status = document.getElementById('ck-rec-st');
+  const transcript = document.getElementById('ck-transcript');
+  const newEvt = document.getElementById('ck-new-evt');
+  const calOk = document.getElementById('ck-cal-ok');
+  const resetBtn = document.getElementById('ck-voice-reset');
+
+  // Reset state
+  newEvt.classList.remove('show');
+  calOk.classList.remove('show');
+  transcript.classList.remove('show');
+  resetBtn.style.display = 'none';
+
+  mic.classList.add('rec');
+  mic.textContent = '🔴';
+  label.style.display = 'none';
+  status.classList.add('show');
+  await sleep(2200);
+
+  mic.classList.remove('rec');
+  mic.textContent = '🎙';
+  status.classList.remove('show');
+  label.style.display = '';
+  label.textContent = '音声を解析中…';
+  await sleep(800);
+
+  label.textContent = '内容を認識しました';
+  transcript.classList.add('show');
+  await sleep(1200);
+
+  label.textContent = 'カレンダーに登録中…';
+  await sleep(800);
+  newEvt.classList.add('show');
+  await sleep(500);
+  calOk.classList.add('show');
+  label.textContent = '✓ 登録完了';
+
+  await sleep(600);
+  resetBtn.style.display = 'block';
+  voicePlaying = false;
+}
+function resetVoiceDemo() {
+  voicePlaying = false;
+  const mic = document.getElementById('ck-mic');
+  mic.classList.remove('rec'); mic.textContent = '🎙';
+  document.getElementById('ck-voice-label').style.display = '';
+  document.getElementById('ck-voice-label').textContent = 'マイクを押して話す';
+  document.getElementById('ck-rec-st').classList.remove('show');
+  document.getElementById('ck-transcript').classList.remove('show');
+  document.getElementById('ck-new-evt').classList.remove('show');
+  document.getElementById('ck-cal-ok').classList.remove('show');
+  document.getElementById('ck-voice-reset').style.display = 'none';
+}
+
+// Meeting demo
+let meetingPlaying = false;
+async function startMeetingDemo() {
+  if (meetingPlaying) return;
+  meetingPlaying = true;
+  const btn = document.getElementById('ck-meeting-btn');
+  btn.disabled = true; btn.textContent = '⚡ AI処理中…';
+  const chks = [0,1,2,3].map(i => document.getElementById('chk-' + i));
+  const outs = [0,1,2].map(i => document.getElementById('ck-out-' + i));
+  outs.forEach(o => o.classList.remove('show'));
+  chks.forEach(c => c.classList.remove('done'));
+
+  for (let i = 0; i < chks.length; i++) {
+    await sleep(600);
+    chks[i].classList.add('done');
+    chks[i].querySelector('.ck-check-icon').textContent = '✓';
+    if (i < 3) { await sleep(200); outs[i] && outs[i].classList.add('show'); }
+  }
+  await sleep(300);
+  outs[2].classList.add('show');
+  btn.textContent = '✓ 完了';
+  await sleep(500);
+  document.getElementById('ck-meeting-reset').style.display = 'block';
+  meetingPlaying = false;
+}
+function resetMeetingDemo() {
+  meetingPlaying = false;
+  const btn = document.getElementById('ck-meeting-btn');
+  btn.disabled = false; btn.textContent = '🤖 AI処理を開始';
+  [0,1,2,3].forEach(i => {
+    const c = document.getElementById('chk-' + i);
+    if (c) { c.classList.remove('done'); }
+  });
+  const icons = ['📝','📅','📧','💾'];
+  document.querySelectorAll('.ck-check-icon').forEach((el,i) => { el.textContent = icons[i] || '○'; });
+  [0,1,2].forEach(i => { const o = document.getElementById('ck-out-' + i); if (o) o.classList.remove('show'); });
+  document.getElementById('ck-meeting-reset').style.display = 'none';
+}
+
+// ===== TRIO NARRATOR + RESET =====
+
+function dismissNarrator(idx) {
+  const nar = document.getElementById('tc' + idx + '-nar');
+  if (nar) nar.classList.remove('show');
+}
+
+function resetTrio(idx) {
+  const pre = 'tc' + idx;
+  const inp = document.getElementById(pre + '-inp');
+  const btnw = document.getElementById(pre + '-btnw');
+  const out = document.getElementById(pre + '-out');
+  const nar = document.getElementById(pre + '-nar');
+  const rst = document.getElementById(pre + '-reset');
+  if (inp) inp.style.display = '';
+  if (btnw) btnw.style.display = '';
+  if (out) { out.classList.remove('show'); out.querySelectorAll('.tri').forEach(el => el.classList.remove('show')); }
+  if (nar) nar.classList.add('show');
+  if (rst) rst.classList.remove('show');
+  // Reset loading state for tc1
+  if (idx === 1) {
+    const loading = document.getElementById('tc1-loading');
+    const result = document.getElementById('tc1-result');
+    if (loading) { loading.style.display = 'flex'; loading.innerHTML = '<div class="trio-loading-lbl">⚡ GPT-4o が音声を解析中...</div><div class="trio-loading-bar"><div class="trio-loading-bar-inner"></div></div><div class="trio-loading-sub">文字起こし → アクション抽出 → TODO生成</div>'; }
+    if (result) result.style.display = 'none';
+  }
+}
+
+// ===== QUOTE ESTIMATOR =====
+const qAnswers = [null, null, null, null];
+
+function selectQ(step, val, btn) {
+  qAnswers[step] = val;
+  btn.closest('.quote-choices').querySelectorAll('.quote-choice').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('qn-' + step).classList.add('show');
+}
+
+function nextQ(toStep) {
+  document.querySelectorAll('.quote-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('qs-' + toStep).classList.add('active');
+  for (let i = 0; i <= toStep; i++) {
+    document.getElementById('qd-' + i).classList.add('active');
+  }
+}
+
+function showQuoteResult() {
+  // Calculate range based on answers
+  let base = 30; // 万円
+  const categoryAdj = [0, 5, 20, 0]; // 課題別
+  const sizeAdj = [0, 15, 35];         // 規模別
+  const urgencyAdj = [5, 2, 0];        // 緊急度別
+  const budgetAdj = [0, 5, 10];        // 予算別
+
+  const cat = qAnswers[0] ?? 0;
+  const sz = qAnswers[1] ?? 0;
+  const urg = qAnswers[2] ?? 0;
+  const bud = qAnswers[3] ?? 0;
+
+  const low = base + categoryAdj[cat] + sizeAdj[sz];
+  const high = low + 10 + urgencyAdj[urg] + budgetAdj[bud];
+  const monthlyLow = [3, 5, 8, 3][cat];
+  const monthlyHigh = monthlyLow + [2, 4, 6, 2][cat] + sizeAdj[sz] / 5;
+
+  document.getElementById('q-dots').style.display = 'none';
+  document.querySelectorAll('.quote-step').forEach(s => s.classList.remove('active'));
+
+  const catLabels = ['書類・バックオフィス AI', 'AI議事録・アクション管理', 'AI経営コックピット', 'EC広告 AI最適化'];
+  const scopes = [
+    ['メール読み取り → 見積書自動生成', 'テンプレート設計・カスタマイズ', 'PDF出力・送付連携'],
+    ['音声→テキスト変換（Whisper）', 'アクションプラン自動抽出', 'カレンダー・CRM連携'],
+    ['KPIダッシュボード構築', '意思決定AIロジック設計', 'スケジュール・優先順位管理'],
+    ['Amazon広告データ連携', '自動ネガティブ・ハーベスト', 'ROAS最大化ロジック']
+  ];
+
+  document.getElementById('q-range').textContent = `¥${low}万〜${high}万`;
+  document.getElementById('q-range-sub').innerHTML = `初期費用（概算）<span style="margin-left:16px;font-size:16px;color:var(--text2)">＋ 月額 ¥${monthlyLow}万〜${monthlyHigh}万</span>`;
+
+  const scopeHtml = scopes[cat].map(s =>
+    `<div class="quote-scope-item"><span style="color:var(--green);font-weight:700;flex-shrink:0">✓</span><span>${s}</span></div>`
+  ).join('');
+  document.getElementById('q-scope').innerHTML = `<div style="font-size:12px;font-weight:700;color:var(--violet);margin-bottom:8px">含まれる主なスコープ（${catLabels[cat]}）</div>` + scopeHtml;
+
+  document.getElementById('q-result').classList.add('show');
+
+  // Store for booking
+  window._quoteData = { low, high, monthlyLow, monthlyHigh, category: catLabels[cat] };
+}
+
+function resetQuote() {
+  qAnswers.fill(null);
+  document.getElementById('q-dots').style.display = '';
+  document.getElementById('q-result').classList.remove('show');
+  document.querySelectorAll('.quote-dot').forEach(d => d.classList.remove('active'));
+  document.getElementById('qd-0').classList.add('active');
+  document.querySelectorAll('.quote-step').forEach(s => { s.classList.remove('active'); s.querySelectorAll('.quote-choice').forEach(b => b.classList.remove('selected')); s.querySelectorAll('.quote-next').forEach(b => b.classList.remove('show')); });
+  document.getElementById('qs-0').classList.add('active');
+  document.getElementById('booking-section').style.display = 'none';
+}
+
+// ===== ROI INLINE SIMULATOR =====
+// index 4 (移動・営業) = AI削減対象外。単位は「1日平均h」
+const _roi = { cats: [1,0.5,0.5,1,1,0.5,0.5,0.5], wage: -1 };
+const _roiNoAiIdx = 4;
+
+function setRoiMonthly(monthly, btn) {
+  _roi.wage = Math.round(monthly / 160);
+  document.querySelectorAll('#roi-monthly-chips .roi-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  _calcRoi();
+}
+function updateRoiCat(idx, val) {
+  _roi.cats[idx] = +val;
+  document.getElementById('roi-cat-' + idx).textContent = val;
+  const total = Math.round(_roi.cats.reduce((a,b) => a+b, 0) * 10) / 10;
+  const aiReducible = Math.round(_roi.cats.reduce((a,b,i) => i === _roiNoAiIdx ? a : a+b, 0) * 10) / 10;
+  document.getElementById('roi-cat-total').textContent = total;
+  document.getElementById('roi-ai-reducible').textContent = aiReducible;
+  _calcRoi();
+}
+function _calcRoi() {
+  if (_roi.wage < 0) return;
+  const aiHoursDaily = Math.round(_roi.cats.reduce((a,b,i) => i === _roiNoAiIdx ? a : a+b, 0) * 10) / 10;
+  const annualHours  = Math.round(aiHoursDaily * 260); // 5日×52週
+  const annualSaved  = annualHours * _roi.wage;
+  const monthlySaved = Math.round(annualSaved / 12);
+
+  document.getElementById('roi-placeholder').style.display   = 'none';
+  document.getElementById('roi-result-body').style.display   = 'block';
+  document.getElementById('rr-weekly').textContent           = aiHoursDaily;
+  document.getElementById('rr-hours').textContent            = annualHours.toLocaleString();
+  document.getElementById('rr-cost').textContent             = '¥' + Math.round(annualSaved / 10000).toLocaleString() + '万';
+  document.getElementById('rr-monthly-saved').textContent    = '¥' + Math.round(monthlySaved / 10000).toLocaleString() + '万';
+}
+
+// ===== LEAD CAPTURE =====
+function submitLead() {
+  const email = document.getElementById('lead-email').value.trim();
+  if (!email || !email.includes('@')) {
+    document.getElementById('lead-email').style.borderColor = 'rgba(239,68,68,.6)';
+    document.getElementById('lead-email').focus();
+    return;
+  }
+  document.getElementById('lead-form-wrap').style.display = 'none';
+  document.getElementById('lead-success').classList.add('show');
+  // ここに実際の送信処理を接続（Formspree等）
+  // fetch('https://formspree.io/f/XXXX', { method:'POST', body: JSON.stringify({email}), headers:{'Content-Type':'application/json'} });
+}
+
+// ===== BOOKING CALENDAR =====
+function showBooking() {
+  const sec = document.getElementById('booking-section');
+  sec.style.display = 'block';
+  buildCalendar();
+  sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function buildCalendar() {
+  const grid = document.getElementById('cal-grid');
+  const days = ['月','火','水','木','金'];
+  const dates = [1,2,3,4,5,8,9,10,11,12,15,16,17,18,19]; // June 2026 weekdays
+  const slots = ['9:00','10:00','11:00','13:00','14:00'];
+
+  // Pre-seed blocked slots: ~67% blocked per day
+  const seed = 42;
+  function pseudoRand(d, s) { return ((d * 17 + s * 31 + seed * 7) % 100) < 67; }
+
+  let html = `<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">`;
+  for (let week = 0; week < 3; week++) {
+    for (let d = 0; d < 5; d++) {
+      const dateIdx = week * 5 + d;
+      if (dateIdx >= dates.length) continue;
+      const date = dates[dateIdx];
+      const dayName = days[d];
+      html += `<div>
+        <div style="font-size:12px;font-weight:700;color:var(--text2);text-align:center;margin-bottom:6px">${dayName} ${date}日</div>`;
+      for (let si = 0; si < slots.length; si++) {
+        const blocked = pseudoRand(dateIdx, si);
+        if (blocked) {
+          html += `<div style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);border-radius:6px;padding:5px 8px;font-size:11px;color:rgba(239,68,68,.6);text-align:center;margin-bottom:5px;cursor:not-allowed">${slots[si]} 満席</div>`;
+        } else {
+          html += `<div onclick="selectSlot(this,'6月${date}日（${dayName}）${slots[si]}〜')" style="background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25);border-radius:6px;padding:5px 8px;font-size:11px;color:var(--green);text-align:center;margin-bottom:5px;cursor:pointer;transition:background .15s" onmouseover="this.style.background='rgba(52,211,153,.18)'" onmouseout="this.style.background='rgba(52,211,153,.08)'">${slots[si]} 空き</div>`;
+        }
+      }
+      html += `</div>`;
+    }
+    if (week < 2) html += `<div style="grid-column:1/-1;height:1px;background:rgba(255,255,255,.05);margin:4px 0"></div>`;
+  }
+  html += '</div>';
+  grid.innerHTML = html;
+
+  // Count available
+  let available = 0;
+  for (let di = 0; di < dates.length; di++) for (let si = 0; si < slots.length; si++) if (!pseudoRand(di, si)) available++;
+  document.getElementById('remaining-slots').textContent = available;
+}
+
+function selectSlot(el, slotText) {
+  const q = window._quoteData || {};
+  const modal = document.getElementById('booking-modal');
+  document.getElementById('booking-details').innerHTML = `
+    <div style="font-weight:700;color:var(--text);margin-bottom:6px">📅 ご希望日時: ${slotText}</div>
+    ${q.category ? `<div style="color:var(--text2);font-size:12px">ご相談内容: ${q.category}</div>` : ''}
+    ${q.low ? `<div style="color:var(--violet);font-size:12px;margin-top:4px">概算見積もり: ¥${q.low}万〜${q.high}万（初期）</div>` : ''}
+  `;
+  modal.style.display = 'flex';
+}
+</script>
+</body>
+</html>
